@@ -1,0 +1,2439 @@
+[
+  {
+    "source_name": "Post-EEG / Ü20 PV-Anlagen (abgeleitet aus MaStR-Inbetriebnahmedatum, Förderende nach 20 Jahren)",
+    "category": "D1 MaStR-Neusignal",
+    "unlocks": [
+      "Direktvermarkter / PPA-Anbieter (Sonstige Direktvermarktung, ab >25 kWp pflichtig)",
+      "Speicher-Nachruestung (Eigenverbrauchs-Umstellung statt mickriger 0,23 ct/kWh Einspeisung)",
+      "Repowering / Modultausch-Installateure (jetzt auch Dach-Repowering erlaubt)",
+      "neue Stromtarife / Mieterstrom / Stromcloud-Anbieter",
+      "Energieberater / Weiterbetriebs-Check fuer Ue20"
+    ],
+    "access_mode": "offen-Download",
+    "access_detail": "MaStR-Gesamtdatenexport ist oeffentlich, kostenlos (Datenlizenz Deutschland 2.0), XML pro Objekttyp, taeglich gegen 5:00 Uhr aktualisiert; gefilterter Export auch als CSV. Keine offizielle REST-API (open-mastr-Tooling auf GitHub als Community-Loesung). Post-EEG/Ue20 ist KEIN eigenes Feld, sondern aus dem oeffentlichen Feld 'Inbetriebnahmedatum' deterministisch ableitbar (IBN >=20 Jahre = Foerderende). Vor April 2000 in Betrieb genommene StrEG-Anlagen tragen einheitlich IBN 01.04.2000.",
+    "freshness": "monatlich",
+    "key_fields": [
+      "Inbetriebnahmedatum (oeffentlich, Kern fuer Ableitung)",
+      "Bruttoleistung/Nettonennleistung kWp",
+      "Energietraeger=Solar / Lage (Freiflaeche vs. Gebaeude)",
+      "PLZ/Ort/Gemeinde (abstrahiert; Standortgeheimhaltung bei <30 kW)",
+      "Betreibername+Adresse NUR bei juristischen Personen/Unternehmen oeffentlich",
+      "MaStR-Nr / SEE-Nr",
+      "Status (in Betrieb)"
+    ],
+    "has_contact_or_address": "teilweise",
+    "trigger_strength": 4,
+    "expansion_value": 4,
+    "competition": "Kein spezialisierter Lead-Verkaeufer fuer Post-EEG-Adressen gefunden. Direktvermarkter (z.B. mark-E, DKB, Rheingas) und Verteilnetzbetreiber (LEW/LVN) sprechen Post-EEG-Betreiber selbst an; sonnen, RhoenEnergie vermarkten Speicher-Nachruestung. Allgemeine Adress-Lead-Anbieter (redlemonmedia) ohne Post-EEG-Fokus. Marktluecke fuer kuratiertes, exklusives, frisches Cohort-Leadprodukt vorhanden.",
+    "best_urls": [
+      "https://www.marktstammdatenregister.de/MaStR/Datendownload",
+      "https://www.marktstammdatenregister.de/MaStRHilfe/subpages/schutzFreigabe.html",
+      "https://www.nrwz.de/featured/2026-fallen-im-suedwesten-rund-15-000-photovoltaik-anlagen-aus-der-einspeiseverguetung-so-viele-wie-noch-nie-535136.html",
+      "https://www.verbraucherzentrale.de/wissen/energie/erneuerbare-energien/photovoltaik-was-tun-mit-der-ue20anlage-wenn-die-eegfoerderung-endet-50846",
+      "https://github.com/marktstammdatenregister-dev/mastr"
+    ],
+    "legal_flag": "MaStR-Daten offen lizenziert, ABER Betreiber-/Personendaten natuerlicher Personen sind im oeffentlichen Export bewusst geschwaerzt -> externe Anreicherung von Kontaktdaten privater Betreiber ist der DSGVO-/UWG-kritische Schritt (1-Zeilen-Flag, nicht vertieft).",
+    "tool_calls": [
+      {
+        "tool": "WebSearch",
+        "query": "Post-EEG Anlagen Ü20 PV Marktstammdatenregister Inbetriebnahme vor 2001 Anzahl Förderende",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "Post-EEG Photovoltaik Anlagen 2025 2026 wie viele Förderung läuft aus Direktvermarktung Repowering",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "Marktstammdatenregister Gesamtdatenexport Felder Inbetriebnahmedatum Betreiber Anschrift Download CSV",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.nrwz.de/featured/2026-fallen-im-suedwesten-rund-15-000-photovoltaik-anlagen-aus-der-einspeiseverguetung-so-viele-wie-noch-nie-535136.html",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.marktstammdatenregister.de/MaStR/Datendownload",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "Post-EEG Anlagen bundesweit Anzahl 2024 2025 2026 2027 Bundesnetzagentur Photovoltaik Förderende Statistik",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.verbraucherzentrale.de/wissen/energie/erneuerbare-energien/marktstammdatenregister-das-muessen-sie-bei-solaranlage-und-co-wissen-33124",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "Post-EEG Anlagen Leads Adressen kaufen Direktvermarkter Akquise Marktstammdatenregister Anbieter",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "Marktstammdatenregister öffentlich Betreiber natürliche Person Name geschwärzt nicht veröffentlicht Standort PLZ Adresse Anlage",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.marktstammdatenregister.de/MaStRHilfe/subpages/datenexport.html",
+        "status": "ok"
+      }
+    ],
+    "feasibility_notes": "UMSETZBAR und stark, mit klarer Einschraenkung. Trigger ist deterministisch + planbar: aus dem oeffentlichen, taeglich aktualisierten MaStR-Feld 'Inbetriebnahmedatum' laesst sich die rollierende Jahres-Kohorte (IBN 2006 -> Foerderende 31.12.2026, IBN 2007 -> 2027 usw.) heute schon exakt vorausberechnen. Volumen gross: laut BSW bundesweit ~40.000 betroffene Post-EEG-Anlagen 2025, ~70.000 in 2026; BW allein 10.645 (2025) + 15.500 (2026), seit 2021 >30.057. Wirtschaftlicher Schmerz hoch: Anschlussverguetung Marktwert Solar faellt von 0,72 ct/kWh (2025) auf 0,23 ct/kWh (2026) -> erzwingt Handeln (Speicher/Eigenverbrauch, Direktvermarktung ab >25 kWp Pflicht, Repowering jetzt auch fuers Dach). KERN-LIMIT = Anreicherung: bei privaten Betreibern (Gros der alten 2000-2006-Dachanlagen) sind Name+Adresse im oeffentlichen Export geschwaerzt und Standort nur abstrahiert (volle Standortgeheimhaltung <30 kW) -> Kontakt muss extern beschafft werden, identisches Problem wie beim bestehenden Gewerbe-PV-Trigger. Bei GEWERBLICHEN/juristischen Ue20-Betreibern ist Betreibername+Adresse oeffentlich -> besser anreicherbar, deckt sich mit eurem heutigen Gewerbe-Fokus. Empfehlung: Produkt auf Gewerbe-Ue20-Kohorte zuschneiden (Direktvermarkter + Repowering + Speicher als neue Kaeufer), Privat-Kohorte nur als Volumen-Add-on mit externer Anreicherung. Frische 'monatlich' weil Trigger ein Kalender-Event ist, nicht eine Live-Neuregistrierung; Vorteil: proaktiv VOR der Frist verkaufbar.",
+    "verification": {
+      "holds": "teilweise",
+      "notes": "Verifikation der Quelle \"Post-EEG / Ü20 PV-Anlagen (abgeleitet aus MaStR-IBN-Datum + 20 Jahre)\". Verdict: teilweise.\n\n(a) ACCESS_MODE — Korrektur noetig. \"offen-Download\" stimmt fuer das TRIGGER-Event, aber NICHT fuer die Anreicherung. Der MaStR-Gesamtdatenexport ist gratis/offen (Datenlizenz Deutschland 2.0, XML, taeglich ~5 Uhr). ABER: oeffentlich sichtbar sind bei Anlagen von PRIVATPERSONEN nur Bruttoleistung, Technologie, Inbetriebnahmedatum und PLZ/Ort — NIEMALS Strasse/Hausnummer, Betreibername, Kontakt oder Bankdaten (Quelle photovoltaik.info: \"Lediglich die Postleitzahl und der Ort, niemals die genaue Strasse\"). D.h. man kann die Post-EEG-Kohorte aus offenen Daten ableiten (IBN-Datum + 20 J), aber Name/Telefon ist NICHT im offenen Download und muss separat (Handelsregister fuer Gewerbe, manuelle Recherche, Tel-Verzeichnisse) angereichert werden. Fuer GEWERBE/juristische Personen ist der Firmenname tendenziell besser auffindbar — das passt zum Lead-Fokus \"Betriebe\", konnte aber nicht hart bestaetigt werden. Empfohlener Korrektur-Tag: access_mode = \"offen-Download (nur Trigger: Leistung/IBN/PLZ-Ort); Anreicherung Name+Kontakt NICHT enthalten -> separate Recherche noetig, v.a. bei Privatpersonen\".\n\n(b) FRESHNESS — Korrektur: besser als behauptet. Behauptung \"monatlich\" untertreibt. Der oeffentliche Live-Download wird TAEGLICH (~5 Uhr) aktualisiert; zusaetzlich quartalsweise historische Stichtags-Snapshots (Jan/Apr/Jul/Okt). Inhaltlich ist die Post-EEG-Kohorte ohnehin deterministisch/langsam (IBN + 20 J), die relevante Frische betrifft Neu-/Korrektur-Registrierungen. Korrektur-Tag: freshness = \"taeglich (Live-Export 5 Uhr) + quartalsweise Snapshots\".\n\n(c) COMPETITION — Behauptung HAELT. Geprueft: leadfluss.de, leadscraper.de, online-adressen-kaufen.de verkaufen ausschliesslich Leads fuer NEU-Kaeufer von PV-Anlagen (Akquise), nicht Post-EEG-Betreiber-Adressen. Direktvermarkter (mark-E) und VNB sprechen Post-EEG-Betreiber selbst fuer PPA/Direktvermarktung/Anschlussverguetung an. Kein spezialisierter Verkaeufer von kuratierten, exklusiven, frischen Post-EEG-Adress-Kohorten gefunden. Marktluecke bestaetigt.\n\nFAZIT zum expansion_value=4: Trigger-Identifikation ist real und offen, Wettbewerbsluecke real -> Wert plausibel. ABER der Anreicherungs-Aufwand (Name/Kontakt fehlt im offenen Export, besonders bei Privatpersonen) ist hoeher als die Bewertung suggeriert. Fuer reine Gewerbe-Post-EEG-Betriebe (zum bestehenden \"Betriebe\"-Fokus passend) bleibt der Wert hoch; fuer Privat-Dachanlagen ist die Anreicherung der Engpass. Empfehlung: expansion_value 3-4 (eher 3 wenn breit inkl. Privat, 4 wenn Gewerbe-fokussiert), mit explizitem Anreicherungs-Caveat. 1-Zeilen-Rechts-Flag: oeffentliche MaStR-Anlagendaten sind lizenzfrei nutzbar, aber Anreicherung/Verkauf personenbezogener Betreiber-Kontaktdaten beruehrt DSGVO (Direktwerbung/berechtigtes Interesse) — separat zu pruefen.",
+      "corrected_access_mode": "offen-Download (nur Trigger: Bruttoleistung/Inbetriebnahmedatum/PLZ+Ort, Datenlizenz Deutschland 2.0, XML); Betreibername+Strasse+Kontakt NICHT im oeffentlichen Export (bei Privatpersonen geschwaerzt) -> Anreicherung erfordert separate Recherche",
+      "corrected_freshness": "taeglich (oeffentlicher Live-Gesamtdatenexport ~05:00 Uhr) + quartalsweise historische Snapshots; nicht \"monatlich\"",
+      "competition_check": "Bestaetigt: kein spezialisierter Verkaeufer fuer Post-EEG/Ue20-Adress-Kohorten gefunden. Gepruefte Lead-Marktplaetze (leadfluss, leadscraper, online-adressen-kaufen) verkaufen nur Neukauf-/Akquise-Leads. Direktvermarkter (mark-E) + VNB sprechen Post-EEG-Betreiber selbst an. Marktluecke fuer kuratiertes, exklusives, frisches Cohort-Leadprodukt real.",
+      "evidence_urls": [
+        "https://www.marktstammdatenregister.de/MaStR/Datendownload",
+        "https://www.photovoltaik.info/oeffentliche-daten-pv-anlage-mastr/",
+        "https://www.leadfluss.de/blog/solar-leads-kaufen",
+        "https://online-adressen-kaufen.de/photovoltaik-leads/",
+        "https://www.mark-e.de/de/geschaeftskunden/post-eeg-anlagen",
+        "https://www.albwerk.de/post-eeg"
+      ],
+      "tool_calls": [
+        {
+          "tool": "WebSearch",
+          "query": "MaStR Marktstammdatenregister Inbetriebnahmedatum Datenexport oeffentlich Download Post-EEG Anlagen",
+          "status": "ok"
+        },
+        {
+          "tool": "WebSearch",
+          "query": "Post-EEG Ue20 PV Anlagen Adressen Leads kaufen Betreiber kontaktieren Anbieter",
+          "status": "ok"
+        },
+        {
+          "tool": "WebFetch",
+          "query": "marktstammdatenregister.de/MaStR/Datendownload — Umfang/Frische/Felder des oeffentlichen Exports",
+          "status": "ok"
+        },
+        {
+          "tool": "WebFetch",
+          "query": "photovoltaik.info — welche PV-Felder oeffentlich sichtbar, Betreiber-Adresse geschwaerzt?",
+          "status": "ok"
+        },
+        {
+          "tool": "WebFetch",
+          "query": "leadfluss.de/blog/solar-leads-kaufen — verkaufen Anbieter Post-EEG/Ue20-Leads?",
+          "status": "ok"
+        },
+        {
+          "tool": "WebSearch",
+          "query": "\"Post-EEG\" OR \"Ue20\" Adressen Datenbank Anlagenbetreiber MaStR Anreicherung Dienstleister",
+          "status": "ok"
+        },
+        {
+          "tool": "WebFetch",
+          "query": "verbraucherzentrale.de — oeffentliche MaStR-Betreiberdaten, Privat vs. Gewerbe",
+          "status": "partial (Seite ohne Detail zur Privat/Gewerbe-Unterscheidung)"
+        }
+      ]
+    }
+  },
+  {
+    "source_name": "Batteriespeicher-Neuanmeldungen im Marktstammdatenregister (MaStR) als Trigger fuer VPP / dynamische Tarife",
+    "category": "D1 MaStR-Neusignal",
+    "unlocks": [
+      "Neuer Kaeufertyp: Direktvermarkter / VPP-Aggregatoren (sonnen VPP, Enpal/Flexa+Entrix, Next Kraftwerke) wollen fremd-installierte Heimspeicher fuer ihre Flotte einsammeln",
+      "Neuer Kaeufertyp: Dynamik-Tarif-Anbieter (Tibber, Octopus, Ostrom, 1KOMMA5 Dynamic Pulse) - Speicherbesitzer ist Premium-Zielkunde fuer dyn. Tarif + Steuerung",
+      "Neuer Kaeufertyp: HEMS/EMS-Anbieter (Energiemanager-Hardware/-Software) fuer Nachruest-Steuerung",
+      "Anreicherungs-Sprung beim BESTEHENDEN PV-Kaeuferstamm: 'PV+frischer Speicher' = warmer Cross-Sell-Lead fuer Speicher-Erweiterung statt Erstinstallation",
+      "Commercial-Storage-Segment (30-1000 kW) als separates B2B-Produkt fuer Direktvermarkter/Gewerbe-Flexibilitaet"
+    ],
+    "access_mode": "offen-Download / API",
+    "access_detail": "MaStR-Gesamtdatenexport ist kostenlos und oeffentlich (ZIP >1GB, XML-Objekte), taeglich ~05:00 Uhr aktualisiert; zusaetzlich MaStR-Webservice/API (API-Key bei Registrierung). Stromspeicher sind als eigene Einheitenart enthalten. ABER: bei natuerlichen Personen (also fast alle Heimspeicher-Besitzer) sind Betreibername, exakte Adresse und Kontakt als vertraulich AUSGEBLENDET - oeffentlich sind nur Einheiten-Anzeigename (Freitext), Einheitentyp, PLZ+Ort+Gemeinde, nutzbare Kapazitaet/Leistung, Inbetriebnahmedatum, Netzbetreiber. Genau wie beim PV-Trigger steckt der Lead-Wert komplett in der externen Anreicherung (PLZ-Eintrag -> Name+Strasse+Telefon).",
+    "freshness": "woechentlich",
+    "key_fields": [
+      "Einheiten-Anzeigename (Freitext, oft selbstgewaehlt)",
+      "Einheitenart (Stromspeicher/Batteriespeicher)",
+      "Nutzbare Speicherkapazitaet (kWh)",
+      "Max. Ein-/Ausspeiseleistung (kW)",
+      "Inbetriebnahmedatum",
+      "Registrierungsdatum / letztes Update",
+      "PLZ + Ort + Gemeinde + Gemeindeschluessel",
+      "Bundesland / Landkreis",
+      "Netzbetreiber-Zuordnung",
+      "Batterietechnologie / Wechselrichterleistung",
+      "Verknuepfung zu zugehoeriger PV-Anlage (haeufig)"
+    ],
+    "has_contact_or_address": "teilweise",
+    "trigger_strength": 5,
+    "expansion_value": 5,
+    "competition": "Stark umkaempfter Kaeufermarkt, aber Lead-Lieferung an genau diese Kaeufer wirkt frei: 1KOMMA5 (oeffnet Plattform/Heartbeat fuer fremde Systeme), Tibber, Octopus, Ostrom, sonnen VPP (~25.000 Systeme), Enpal/Flexa + Entrix (JV zur Heimspeicher-Vermarktung) buhlen aktiv um Speicherbesitzer. Spezifischer MaStR-Speicher-Lead-Verkauf (frisch+exklusiv+angereichert) wurde in der Recherche NICHT als etabliertes Angebot gefunden - es gibt nur generische PV/Speicher-Adresshaendler. Hauptkonkurrenz = die Installateure selbst (1KOMMA5/Enpal verkaufen Tarif/VPP an EIGENE Kunden), weshalb fremd-installierte Speicher die Luecke sind.",
+    "legal_flag": "MaStR-Daten oeffentlich (MaStRV/EEG), aber Heimspeicher-Besitzer sind meist natuerliche Personen -> Anreicherung+Telefonansprache zu VPP/Tarif beruehrt UWG (Einwilligung Kaltakquise) und DSGVO; nur Flag, nicht vertieft.",
+    "best_urls": [
+      "https://www.marktstammdatenregister.de/MaStRHilfe/subpages/datenexport.html",
+      "https://www.marktstammdatenregister.de/MaStRHilfe/subpages/schutzFreigabe.html",
+      "https://www.marktstammdatenregister.de/MaStR/Einheit/Detail/IndexOeffentlich/3746463",
+      "https://www.pv-magazine.de/2026/01/06/weniger-neue-batteriespeicher-2025-installiert-aber-mit-mehr-kapazitaet/",
+      "https://www.corporate.enpal.com/pressemitteilungen/enpal-ubernimmt-vorreiterrolle-fur-virtuelle-kraftwerke",
+      "https://1komma5.com/de/heartbeat/dynamischer-stromtarif-dynamic-pulse/mit-speicher/",
+      "https://github.com/bundesAPI/marktstammdaten-api"
+    ],
+    "tool_calls": [
+      {
+        "tool": "WebSearch",
+        "query": "Marktstammdatenregister Batteriespeicher Neuanmeldungen Datendownload Felder",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "Marktstammdatenregister Stromspeicher Einheiten Statistik Zubau 2025",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.marktstammdatenregister.de/MaStR/Einheit/Detail/IndexOeffentlich/3746463",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "MaStR Marktstammdatenregister Gesamtdatenexport API oeffentlich abrufbar Betreiber Adresse",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "dynamischer Stromtarif Batteriespeicher Heimspeicher Tibber Octopus 1Komma5 Kunden gewinnen VPP",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "Direktvermarkter virtuelles Kraftwerk Heimspeicher vermarkten sonnen Enpal Leads Speicherbesitzer",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.marktstammdatenregister.de/MaStRHilfe/subpages/datenexport.html",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "Marktstammdatenregister Leads Batteriespeicher Adressen kaufen Vertrieb Speicherbesitzer Datenanbieter",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "Marktstammdatenregister natuerliche Person Name Adresse nicht oeffentlich anonymisiert Anlagenbetreiber Datenschutz",
+        "status": "ok"
+      }
+    ],
+    "feasibility_notes": "Strukturell identisches Muster wie der PV-Trigger und sehr gut machbar: Trigger-Event (neue Speicher-Einheit) ist kostenlos, oeffentlich, taeglich aktualisiert via MaStR-Gesamtdatenexport/API. Volumen riesig: ~526.000 neue Speicher 2025 (524.662 Heimspeicher <30kW; 1.427 Gewerbe 30-1000kW; 83 Grossspeicher >1MW; Bestand >2,22 Mio). Filter-Logik trivial (Einheitenart + Inbetriebnahme-/Registrierungsdatum frisch + Kapazitaetsklasse + Region exklusiv). KERN-HUERDE = Anreicherung: bei Privatpersonen kein Name/Adresse/Telefon im Register -> Match ueber PLZ+Ort+Anzeigename+verknuepfte PV-Anlage gegen externe Quellen (Telefonbuch/Adressdaten) noetig; das ist genau die Wertschoepfung, die der heutige PV-Workflow schon kann. Frische-Vorbehalt: viele Heimspeicher werden verspaetet/zu Jahresende gemeldet und Neueintraege sind teils ungeprueft (Duplikate/Fehler) -> Dedupe gegen eigenen PV-Bestand und Plausi-Check noetig. Bestes Erstprodukt: 'PV-Bestandskunde meldet jetzt Speicher nach' (warmer Cross-Sell) sowie 'frischer Speicher OHNE 1KOMMA5/Enpal-Bezug' (idealer Tarif/VPP-Lead, da nicht schon vom Installateur gebunden). Commercial-Storage 30-1000kW ist kleines, aber hochwertiges B2B-Segment fuer Direktvermarkter.",
+    "verification": {
+      "holds": "teilweise",
+      "notes": "VERDICT: teilweise. Die Quelle ist real, der Zugang sogar besser als behauptet, aber die Frische-Angabe ist zu konservativ UND die Anreicherungs-Annahme (Ansprechpartner/Telefon) ist fuer den Hauptzielmarkt (Heimspeicher = natuerliche Personen) im oeffentlichen MaStR NICHT direkt gedeckt - das ist der wichtigste zu korrigierende Punkt.\n\n(a) ZUGANG = BESTAETIGT, sogar staerker als behauptet. MaStR-Gesamtdatenexport ist oeffentlich downloadbar (XML-ZIP >1GB; CSV-Export aus den Einheitenuebersichten), zusaetzlich offizielle bundesAPI (marktstammdaten.api.bund.dev, Registrierung+Token noetig) sowie das open-MaStR Python-Paket (Zenodo-CSV-Dumps). 'offen-Download / API' stimmt.\n\n(b) FRISCHE = REAL, aber UNTERSCHAETZT. Der Gesamtdatenexport wird TAEGLICH gegen 5:00 Uhr aktualisiert, nicht woechentlich. Da Neuanlagen binnen 1 Monat nach Inbetriebnahme zu melden sind, fliessen neue Speicher kontinuierlich ein. Korrektur freshness: 'taeglich' statt 'woechentlich' (= Vorteil fuer das Lead-Geschaeft, frischer als angenommen).\n\n(c) WETTBEWERB / GAP = WEITGEHEND BESTAETIGT. Kein spezialisierter Anbieter gefunden, der MaStR-Speicher-Neuanmeldungen frisch+exklusiv+angereichert als Lead verkauft - bestaetigt die Luecke. Kaeufermarkt (VPP/dyn. Tarife) ist real und aktiv: sonnen VPP (via ESFORIN an Stromboerse), Ampard, GridX, Lumenaza, Tibber/Octopus/Ostrom, Enpal/Flexa+Entrix. competition-These haelt.\n\nWICHTIGSTE KORREKTUR (Anreicherung/Produkt-Realismus): Im OEFFENTLICHEN MaStR sind fuer NATUERLICHE PERSONEN (= Gros der Heimspeicher-Besitzer) Name, Strasse/Hausnummer, Telefon und E-Mail NICHT veroeffentlicht. Oeffentlich sichtbar sind nur PLZ + Ort (nie Strasse/Hausnr.), Leistung/Kapazitaet, Inbetriebnahmedatum, Technologie. Personenbezogene/als vertraulich eingestufte Daten (MaStRV) werden ausgeblendet; Kleinbetreiber koennen sich als natuerliche Person mit Vertraulichkeitsschutz registrieren. Folge: Der Schritt 'mit Ansprechpartner/Telefon anreichern' funktioniert beim MaStR NICHT direkt aus dem Datensatz - es braucht externes Matching (PLZ+Name-Raten/Reverse-Lookup), das fuer Privathaushalte schwierig und datenschutzrechtlich heikel ist. Fuer GEWERBLICHE Betreiber (Marktakteure als juristische Personen) sind mehr Akteursdaten oeffentlich - dort ist Anreicherung realistischer. Das passt zur These 'fremd-installierte Speicher = Luecke', sollte aber praezisiert werden: belastbar ist der MaStR-Speicher-Trigger v.a. fuer GROESSERE/GEWERBLICHE Speicher; reine Heimspeicher liefern nur grobgranulare (PLZ-Ebene), nicht-direkt-kontaktierbare Signale.\n\nexpansion_value=5 ist m.E. leicht zu hoch wegen der Anreicherungs-Huerde bei Privat-Heimspeichern; realistisch 4. Trigger+Frische sind top, aber der eigentliche Wert (kontaktierbarer Lead) haengt an einem nicht-trivialen, rechtlich sensiblen Matching-Schritt.\n\nDSGVO-1-Zeilen-Flag (nur Flag, keine Vertiefung): Verknuepfung oeffentlicher MaStR-PLZ-Daten mit extern beschafften Kontaktdaten natuerlicher Personen zu Lead-Verkaufszwecken ist DSGVO-/UWG-sensibel und sollte vor Skalierung rechtlich geprueft werden.",
+      "corrected_access_mode": "offen-Download (XML-Gesamtexport ZIP + CSV aus Einheitenuebersicht) + offizielle bundesAPI (mit Token) + open-MaStR/Zenodo-CSV. BESTAETIGT/staerker als behauptet. ABER: Datensatz enthaelt fuer natuerliche Personen KEINE Kontakt-/Adressdaten (nur PLZ+Ort, Leistung, Inbetriebnahme, Technologie) -> Anreicherung nur via externes Matching.",
+      "corrected_freshness": "taeglich (Gesamtdatenexport-Aktualisierung ~05:00 Uhr) statt 'woechentlich' -> frischer als behauptet",
+      "competition_check": "Bestaetigt: Kein spezialisierter Anbieter fuer frisch+exklusiv+angereicherte MaStR-Speicher-Leads gefunden (nur generische PV/Speicher-Adresshaendler). Kaeufermarkt VPP/dyn. Tarife real+aktiv (sonnen VPP/ESFORIN, Ampard, GridX, Lumenaza, Tibber/Octopus/Ostrom, Enpal/Flexa+Entrix). competition-These haelt.",
+      "evidence_urls": [
+        "https://www.marktstammdatenregister.de/MaStRHilfe/subpages/datenexport.html",
+        "https://www.marktstammdatenregister.de/MaStR/Datendownload",
+        "https://marktstammdaten.api.bund.dev/",
+        "https://github.com/OpenEnergyPlatform/open-MaStR",
+        "https://www.marktstammdatenregister.de/MaStRHilfe/subpages/faq.html",
+        "https://www.marktstammdatenregister.de/MaStR/Einheit/Einheiten/ErweiterteOeffentlicheEinheitenuebersicht",
+        "https://www.photovoltaik.info/oeffentliche-daten-pv-anlage-mastr/",
+        "https://www.sonnen.de/presse/sonnen-und-esforin-bringen-privathaushalte-an-stromboerse",
+        "https://www.pv-magazine.de/2026/05/04/heimspeicher-vermarktung-am-feiertagswochenende-30-bis-40-euro-erloes-an-einem-tag-sind-keine-seltenheit/"
+      ],
+      "tool_calls": [
+        {
+          "tool": "WebSearch",
+          "query": "Marktstammdatenregister Datenexport Download CSV Speicher API oeffentlich aktualisierung",
+          "status": "ok - bestaetigt taeglicher Export 05:00, XML/CSV, bundesAPI"
+        },
+        {
+          "tool": "WebSearch",
+          "query": "MaStR Batteriespeicher Leads kaufen Adressen Neuanmeldungen Heimspeicher Anbieter",
+          "status": "ok - kein spezial. Lead-Anbieter; Registrierungspflicht binnen 1 Monat"
+        },
+        {
+          "tool": "WebSearch",
+          "query": "Heimspeicher Vermarktung Leads exklusiv frisch verkaufen Speicherbesitzer dynamischer Tarif VPP Anbieter Deutschland",
+          "status": "ok - aktiver Kaeufermarkt (sonnen VPP/ESFORIN, Ampard, GridX, Lumenaza)"
+        },
+        {
+          "tool": "WebFetch",
+          "query": "MaStR FAQ: welche personenbezogenen Daten oeffentlich/nicht oeffentlich",
+          "status": "ok - personenbez. Daten natuerl. Personen NICHT oeffentlich; nur Org/jur. Personen"
+        },
+        {
+          "tool": "WebSearch",
+          "query": "Marktstammdatenregister oeffentliche Einheitenuebersicht Postleitzahl Ort Leistung Inbetriebnahme Speicher Datenfelder",
+          "status": "ok - oeffentlich nur PLZ+Ort, nie Strasse/Hausnr.; Leistung, Inbetriebnahme, Technologie, Kapazitaet"
+        },
+        {
+          "tool": "WebSearch",
+          "query": "Marktstammdatenregister Leads Vertrieb PV Speicher Adressdaten anreichern Datenservice B2B Anbieter",
+          "status": "ok - bestaetigt: Kontaktdaten/exakter Standort nicht oeffentlich; kein spezial. Lead-Service gefunden"
+        }
+      ]
+    }
+  },
+  {
+    "source_name": "Marktstammdatenregister (MaStR) — Stromerzeuger ausser PV: BHKW/KWK (Verbrennung), Biogas/Biomasse, Wind, Notstrom",
+    "category": "D1 MaStR-Neusignal",
+    "access_mode": "offen-Download",
+    "access_detail": "Identische Mechanik wie das bestehende PV-Produkt, nur andere Energietraeger-Filter. Drei Zugangswege, alle frei und ohne Registrierung: (1) Gesamtdatenexport als XML-ZIP (>1 GB), taeglich um 05:00 Uhr aktualisiert, plus historische Stichtags-Exporte; (2) 'Erweiterte oeffentliche Einheitenuebersicht' im Webportal mit Filter auf alle Spalten und CSV-Export; (3) MaStR-Webservice (API). Lizenz: Data licence Germany – Namensnennung 2.0 -> kommerzielle Nutzung und Weiterverteilung erlaubt mit Quellenangabe BNetzA. Open-Source-Tooling (open-MaStR Python, marktstammdatenregister-dev/mastr) erleichtert das XML->DB-Parsing. KEINE Tavily/Exa noetig — via WebFetch direkt verifiziert auf marktstammdatenregister.de.",
+    "freshness": "woechentlich",
+    "trigger_strength": 4,
+    "expansion_value": 4,
+    "competition": "Frei am Markt fuer Lead-Produkte. Es existieren nur technische Open-Source-Tools (OpenEnergyPlatform/open-MaStR, marktstammdatenregister-dev/mastr) zum Parsen des Exports — keine fertigen Lead-/Adressprodukte. Kein namentlich auffindbarer kommerzieller Lead-Verkaeufer fuer diese spezifischen Erzeuger-Trigger gefunden. Direktvermarkter (z.B. Next Kraftwerke) und Repowering-Firmen (z.B. Kanadevia/Schmack, GICON) sind potenzielle KAEUFER, nicht Wettbewerber im Datengeschaeft.",
+    "best_urls": [
+      "https://www.marktstammdatenregister.de/MaStR/Datendownload",
+      "https://www.marktstammdatenregister.de/MaStR/Einheit/Einheiten/ErweiterteOeffentlicheEinheitenuebersicht",
+      "https://www.marktstammdatenregister.de/MaStRHilfe/subpages/schutzFreigabe.html",
+      "https://open-mastr.readthedocs.io/en/latest/dataset/",
+      "https://www.next-kraftwerke.de/wissen/anschlussfoederung-biogas"
+    ],
+    "key_fields": [
+      "Energietraeger/Anlagentyp (Biomasse, Biogas als Brennstoff-Subtyp, Wind, Verbrennung/BHKW/KWK, Notstrom)",
+      "Bruttoleistung/Nettoleistung kW",
+      "Inbetriebnahmedatum (-> +20J = EEG-Foerderende-Trigger)",
+      "Registrierungsdatum (-> Neusignal/Frische)",
+      "Betriebsstatus (in Betrieb / geplant / stillgelegt)",
+      "PLZ + Ort (immer)",
+      "Strasse + Hausnummer + Geokoordinaten (nur ab >30 kW)",
+      "Betreibername (NUR wenn Betreiber Organisation/GmbH/GbR/Stadtwerk/Behoerde ist)",
+      "Netzbetreiber",
+      "EEG/KWKG-Zuordnung und Foerder-Status"
+    ],
+    "has_contact_or_address": "teilweise",
+    "unlocks": [
+      "Biogas/Biomasse-Betreiber kurz vor EEG-Foerderende (Inbetriebnahme +20J ~2026/2027) -> Kaeufer: Direktvermarkter ('sonstige Direktvermarktung'-Pflicht), Repowering-/Flexibilisierungs-Anbieter, BHKW-Service/Wartung",
+      "Windpark-Betreiber Bestand/Neu -> Kaeufer: O&M/Wartung, Repowering, Direktvermarkter",
+      "BHKW/KWK-Verbrennungsanlagen (Gewerbe/Industrie/Landwirtschaft) -> Kaeufer: Wartung/O&M, Brennstoff-/Gasliefer-Service, KWK-Contracting",
+      "Vorteil ggü. PV-Privat: diese Erzeuger sind ueberwiegend gewerblich -> Betreiber-Firmenname + volle Adresse meist OEFFENTLICH -> deutlich besser kontaktierbar"
+    ],
+    "feasibility_notes": "SEHR machbar — gleicher Datentopf und gleiche Pipeline wie das bestehende PV-Produkt, nur anderer Energietraeger-Filter; minimaler Mehraufwand. Kern-Lead-Hebel: Bei BHKW/Biogas/Wind ist der Betreiber haeufig eine juristische Person (Landwirte-GbR, Stadtwerk, GmbH, Buergerwindpark) -> Firmenname UND ab >30 kW Strasse/Hausnummer/Koordinaten sind oeffentlich. Damit ist die Anreicherung viel einfacher als bei PV-Privatdaechern: Firmenname -> Handelsregister/Northdata/Telefon. ABER: kein Ansprechpartner und keine Telefonnummer im MaStR selbst -> externer Enrichment-Schritt noetig fuer verkaufsfertigen Lead. Bestes Produkt = datums-getriebener Trigger 'EEG-Foerderende in X Monaten' (Inbetriebnahme +20J), exklusiv pro Gebiet an Direktvermarkter/Repowering verkauft. Einschraenkung Notstrom: seit 01.01.2025 keine Registrierungspflicht mehr fuer stationaere Notstrom <1 MW -> Notstrom-Trigger schwach/ausduennend, nur Grossanlagen >1 MW relevant. Natuerliche-Personen-Betreiber werden gar nicht veroeffentlicht -> rein-private Kleinanlagen fallen raus (fuer B2B-Trigger ohnehin uninteressant).",
+    "legal_flag": "Open-Data-Lizenz erlaubt kommerzielle Nutzung mit Quellenangabe; aber natuerliche-Personen-Betreiber sind ausgenommen und B2B-Anreicherung+Telefonansprache braucht UWG-§7-/DSGVO-Grundlage (nur Flag, nicht vertieft).",
+    "tool_calls": [
+      {
+        "tool": "WebSearch",
+        "query": "Marktstammdatenregister Datenexport BHKW KWK Biomasse Wind Anlagen Download Felder Betreiber",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "Marktstammdatenregister Notstromaggregat Verbrennungskraftwerk Diesel Anmeldung Stromerzeugung",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.marktstammdatenregister.de/MaStR/Einheit/Einheiten/ErweiterteOeffentlicheEinheitenuebersicht",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "Marktstammdatenregister Gesamtdatenexport open data XML Download EEG KWK Einheiten Datensatz nutzen",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://open-mastr.readthedocs.io/en/latest/dataset/",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "Marktstammdatenregister Betreiber natürliche Person Adresse Geheimhaltung anonymisiert Standort Anlage veröffentlicht",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.marktstammdatenregister.de/MaStRHilfe/subpages/schutzFreigabe.html",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "Biogasanlage Repowering Direktvermarktung Leads EEG Förderende 2026 2027 Vermarktung Anbieter Adressen",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "Marktstammdatenregister Daten Leads Vertrieb Anlagenbetreiber Adressen kaufen Dienstleister API Anbieter",
+        "status": "ok"
+      }
+    ],
+    "verification": {
+      "holds": "teilweise",
+      "notes": "Verifikation der MaStR-Bewertung (Erzeuger ausser PV: BHKW/KWK, Biogas/Biomasse, Wind, Notstrom).\n\n(a) ACCESS — BESTAETIGT, sogar staerker: Der Gesamtdatenexport ist oeffentlich ohne Login downloadbar (>1GB ZIP, je XML pro Objekttyp, enthaelt alle oeffentlichen Daten). Zusaetzlich existiert ein dokumentierter MaStR-Webservice/API (bundesAPI/marktstammdaten-api) sowie JSON-Endpoints fuer oeffentliche Einheiten. Behauptung 'offen-Download' haelt; man koennte access_mode praeziser als 'offen-Download + API/Webservice' fassen.\n\n(b) FRESHNESS — KORREKTUR NOETIG: Die offizielle Webhilfe (datenexport.html) sagt woertlich, der Gesamtdatenauszug wird in der Regel TAEGLICH um 5:00 Uhr auf den aktuellen Datenstand aktualisiert. Zusaetzlich persistente Quartals-Snapshots (1.1./1.4./1.7./1.10.). Die behauptete 'woechentlich' ist zu konservativ — real ist es TAEGLICH. Fuer ein Frisch-Lead-Produkt ist das ein Pluspunkt (Trigger taeglich erkennbar), keine Verschlechterung. Daher Bewertung insgesamt eher besser, nicht schlechter.\n\n(c) COMPETITION — BESTAETIGT (mit Caveat): Vier gezielte Suchen nach kommerziellen Lead-/Adressprodukten fuer genau diese Nicht-PV-Trigger lieferten KEINEN namentlichen Lead-Verkaeufer. Nur technische Open-Source-Parser (open-MaStR / OpenEnergyPlatform, marktstammdatenregister-dev/mastr). Aussage 'frei am Markt, keine fertigen Lead-Produkte' haelt. Next Kraftwerke etc. = Direktvermarkter/Info-Seiten, keine Datenhaendler -> bleiben potenzielle KAEUFER, nicht Wettbewerber.\n\nCAVEAT / 1-Zeilen-Flag (Anreicherung & Recht): Die oeffentlichen MaStR-Daten enthalten Stammdaten (Name, Standort, Technik, Leistung) — ABER personenbezogene Daten und als vertraulich eingestufte Daten sind im oeffentlichen Datensatz ausgenommen. Fuer das Geschaeftsmodell heisst das: Anlagen-Trigger sind frisch & oeffentlich, der Ansprechpartner/Telefon-Teil muss extern angereichert werden (Anlagenname/Betreiberfirma -> Handelsregister/Web/Telefon) und ist DSGVO-sensibel (nur 1-Zeilen-Flag, keine Tiefenanalyse wie beauftragt).\n\nFAZIT zur expansion_value=4: Plausibel bis leicht zu konservativ. Trigger sind real, oeffentlich, taeglich frisch, ohne erkennbaren Datenwettbewerber — gute Expansionsbasis. Einziger Daempfer ist die Anreicherungs-Luecke (keine Ansprechpartner-Direktdaten im oeffentlichen Export). 'holds=teilweise' wegen der freshness-Korrektur (woechentlich -> taeglich) und der Anreicherungs-Caveat; Kernaussage zu Access und Competition bleibt korrekt.",
+      "corrected_access_mode": "offen-Download (oeffentlicher Gesamtdatenexport, ohne Login) + zusaetzlich MaStR-Webservice/API & JSON-Endpoints fuer oeffentliche Einheiten",
+      "corrected_freshness": "taeglich (Gesamtdatenauszug wird i.d.R. taeglich 5:00 Uhr aktualisiert; zusaetzlich persistente Quartals-Snapshots 1.1./1.4./1.7./1.10.) — NICHT nur woechentlich",
+      "competition_check": "Kein namentlicher kommerzieller Lead-/Adressverkaeufer fuer Nicht-PV-Erzeuger-Trigger gefunden (4 gezielte Suchen). Nur technische Open-Source-Parser (open-MaStR/OpenEnergyPlatform, marktstammdatenregister-dev/mastr). Behauptung 'frei am Markt' bestaetigt. Direktvermarkter/Repowering-Firmen = potenzielle Kaeufer, keine Datenwettbewerber.",
+      "evidence_urls": [
+        "https://www.marktstammdatenregister.de/MaStRHilfe/subpages/datenexport.html",
+        "https://www.marktstammdatenregister.de/MaStR/Datendownload",
+        "https://github.com/bundesAPI/marktstammdaten-api/blob/main/README.md",
+        "https://www.marktstammdatenregister.de/MaStRHilfe/subpages/GrundlagenZielsetzung.html",
+        "https://www.marktstammdatenregister.de/MaStRHilfe/files/gesamtdatenexport/Dokumentation%20MaStR%20Gesamtdatenexport/Dokumentation%20MaStR%20Gesamtdatenexport.pdf",
+        "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Monitoringberichte/Marktstammdatenregister/start.html"
+      ],
+      "tool_calls": [
+        {
+          "tool": "WebSearch",
+          "query": "Marktstammdatenregister Gesamtdatenexport Download API oeffentlich BHKW Biogas",
+          "status": "ok — bestaetigt oeffentlicher Gesamtdatenexport + API"
+        },
+        {
+          "tool": "WebSearch",
+          "query": "Marktstammdatenregister Daten kaufen Adressen Leads BHKW Betreiber Anbieter",
+          "status": "ok — kein kommerzieller Lead-Verkaeufer gefunden"
+        },
+        {
+          "tool": "WebFetch",
+          "query": "https://www.marktstammdatenregister.de/MaStR/Datenexport (Frische/Zugang)",
+          "status": "404 — URL existiert nicht"
+        },
+        {
+          "tool": "WebSearch",
+          "query": "MaStR Gesamtdatenexport Aktualisierung wie oft taeglich woechentlich monatlich",
+          "status": "ok — KORREKTUR: taeglich 5:00 Uhr, nicht woechentlich"
+        },
+        {
+          "tool": "WebFetch",
+          "query": "https://www.marktstammdatenregister.de/MaStRHilfe/subpages/datenexport.html (Frische/Zugang)",
+          "status": "ok — offiziell bestaetigt: taeglich 5:00 Uhr, oeffentlich ohne Pflicht-Login"
+        },
+        {
+          "tool": "WebSearch",
+          "query": "Marktstammdatenregister Adressdaten Vertrieb Leadgenerierung kommerzieller Anbieter Energiewirtschaft Datenbank",
+          "status": "ok — Caveat: personenbezogene Daten im oeffentlichen Export ausgenommen; kein Lead-Anbieter"
+        },
+        {
+          "tool": "WebSearch",
+          "query": "\"Marktstammdatenregister\" Leads kaufen Neukundengewinnung BHKW Notstrom Biogas Vertriebsdaten Anbieter",
+          "status": "ok — weiterhin kein kommerzieller Lead-Verkaeufer fuer diese Trigger"
+        }
+      ]
+    }
+  },
+  {
+    "source_name": "Wärmepumpen / §14a steuerbare Verbrauchseinrichtungen (Netzbetreiber-/MaStR-Meldung)",
+    "category": "D1 MaStR-Neusignal",
+    "unlocks": [
+      "Theoretisch: dyn. Stromtarife / SHK-Wartung / Lastmanagement — ABER nur wenn Einzeldaten zugaenglich waeren, was sie NICHT sind",
+      "Praktisch: kein neuer Kaeufer freigeschaltet, weil kein oeffentlicher, anreicherbarer Einzeldatensatz existiert"
+    ],
+    "access_mode": "nicht-oeffentlich",
+    "access_detail": "KERN-BEFUND: §14a-/WP-Anmeldedaten liegen DEZENTRAL bei ~870 einzelnen Verteilnetzbetreibern (Anmeldung durch Elektroinstallateur via VDE-AR-N 4100 / §19 NAV) und sind NICHT oeffentlich als Einzeldatensatz. MaStR scheidet als Quelle aus: laut marktstammdatenregister.de besteht fuer Waermepumpen/Wallboxen in Wohnhaeusern (Niederspannung) KEINE MaStR-Registrierungspflicht ('keine Wärmepumpen in Wohnhäusern zu registrieren') — sie tauchen also im oeffentlichen MaStR-Download (XML, taeglich ~5 Uhr) gar nicht auf. Nur Batteriespeicher (als Erzeugungs-/Speichereinheit) sind im MaStR, nicht die WP selbst. Die ab 1.3.2025 verpflichtende §14a-Transparenzplattform (VNBdigital, BDEW-Format) veroeffentlicht NUR AGGREGIERTE Steuerungseingriffe pro Netzgebiet (Anzahl betroffener Geraete, mittlere reduzierte Leistung, Dauer) — KEINE Adressen, KEINE Einzelanlagen, KEINE Ansprechpartner. Fazit: kein Download, keine oeffentliche API, nicht sinnvoll scrapebar fuer Lead-Zwecke.",
+    "freshness": "unklar",
+    "trigger_strength": 4,
+    "expansion_value": 1,
+    "competition": "Das TRIGGER-Datenmodell (Anmeldedaten -> anreichern -> verkaufen) macht hier NIEMAND, weil die Daten nicht zugaenglich sind. Stattdessen wird der WP-Lead-Markt voll von INTENT-Lead-Generatoren bedient (anderer Mechanismus, kein behoerdlicher Trigger): Leads Navigator (>5000 Leads/Monat WP+Heizung+PV, taeglich frisch, regional exklusiv, E-Mail/API), TapTapHome/DAA (daa.net), Energie-Leads24 (>1000 WP-Anfragen/Monat, regional), Leadsagentur.de/4stairs, Betterbusiness, Leadmagneten, Leadfluss, smart11. Markt ist gesaettigt und arbeitet ohne Registerquelle.",
+    "best_urls": [
+      "https://www.marktstammdatenregister.de/MaStRHilfe/subpages/registrierungVerpflichtendAnlagen.html",
+      "https://www.bundesnetzagentur.de/DE/Vportal/Energie/SteuerbareVBE/start.html",
+      "https://www.bdew.de/energie/veroeffentlichungspflichten-nach-14a-enwg/",
+      "https://www.marktstammdatenregister.de/MaStR/Datendownload",
+      "https://leadsnavigator.de/waermepumpe-leads"
+    ],
+    "key_fields": [
+      "bei Netzbetreiber erfasst (NICHT oeffentlich): Anlagenleistung kW, Geraetetyp WP/Wallbox/Speicher, Netzanschluss/Zaehlernummer, Inbetriebnahmedatum, Adresse, Anlagenbetreiber",
+      "oeffentlich (VNBdigital, NUR aggregiert): Netzgebiet, Anzahl steuerbarer Geraete, mittlere reduzierte Leistung, Dauer/Art der Steuerung",
+      "oeffentlich im MaStR: nur Batteriespeicher als Einheit — WP selbst NICHT enthalten"
+    ],
+    "has_contact_or_address": "nein",
+    "legal_flag": "Anmeldedaten beim Netzbetreiber sind personenbezogen + nicht oeffentlich -> kein legaler Zugang/Weiterverkauf ohne Vertragsbeziehung; aggregierte VNBdigital-Daten unkritisch aber wertlos fuer Leads.",
+    "feasibility_notes": "NICHT WEITERVERFOLGEN als Trigger-Quelle. Begruendung: (1) Kein oeffentlicher Einzeldatensatz — Daten liegen verstreut bei ~870 VNB und enthalten zwar genau die heissen Felder (kW-Leistung, Adresse, Inbetriebnahmedatum, WP/Wallbox-Typ), sind aber nur per individueller Vertragsbeziehung/Kooperation mit jedem Netzbetreiber erreichbar — operativ nicht skalierbar. (2) MaStR-Hoffnung zerschlaegt sich: residenzielle WP/Wallbox sind dort NICHT registrierungspflichtig, tauchen im Download nicht auf. (3) Trigger-Signal selbst waere stark (frische 4,2+ kW-WP = klarer Kaufanlass fuer dyn. Tarif/SHK-Wartung/Lastmanagement), aber ohne Datenzugang nutzlos -> expansion_value=1. EINZIGER indirekter Resthebel: MaStR-Batteriespeicher (im EFH oft zusammen mit WP installiert) als Proxy fuer 'modernisierter Haushalt' — aber das ist bereits eine bestehende MaStR-Auswertung, kein neuer Trigger. Empfehlung: §14a-WP NICHT als eigene Datenquelle aufnehmen; ggf. nur als Kontext fuer Kaeufer-Story 'WP-Haushalte' merken.",
+    "tool_calls": [
+      {
+        "tool": "WebSearch",
+        "query": "§14a EnWG steuerbare Verbrauchseinrichtungen Wärmepumpe Wallbox Meldepflicht Netzbetreiber Anmeldung",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "Wärmepumpen Anmeldung Netzbetreiber Datenregister Marktstammdatenregister meldepflichtig öffentlich",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "Marktstammdatenregister Wärmepumpe steuerbare Verbrauchseinrichtung öffentlich einsehbar Datendownload Verbraucher",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "§14a EnWG Daten Netzbetreiber Statistik wie viele Wärmepumpen angemeldet Veröffentlichung öffentlich",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.marktstammdatenregister.de/MaStRHilfe/subpages/registrierungVerpflichtendAnlagen.html",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.bundesnetzagentur.de/DE/Vportal/Energie/SteuerbareVBE/start.html",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "Wärmepumpe Leads kaufen Adressen Neukunden Heizungsbauer SHK Vertrieb Anbieter Deutschland",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "Netzbetreiber §14a EnWG Steuerungseingriffe Transparenz Internetplattform Veröffentlichung 2025 Daten",
+        "status": "ok"
+      }
+    ]
+  },
+  {
+    "source_name": "Bundesnetzagentur Ladesäulenregister (öffentliche Ladepunkte / Ladesäulenkarte) — inkl. Abgrenzung private Wallbox-Meldepflicht",
+    "category": "D1 MaStR-Neusignal",
+    "unlocks": [
+      "E-Mobility-Service-Provider (EMP/MSP) & Roaming-Backend-Anbieter (neuer Kaeufertyp)",
+      "Lade-Backend/Abrechnung/CPMS-Software (z.B. Billing, OCPP-Backend)",
+      "Wartung/Service & Eichrecht-Konformitaet fuer Ladesaeulen",
+      "Lastmanagement / Lastspitzenkappung am Standort (Bruecke zu bestehendem Batteriespeicher-Kaeufer!)",
+      "Gruener-Strom-/Ladestrom-Tarife fuer Standortbetreiber",
+      "PV+Speicher-Kopplung am Ladestandort (Cross-Sell zu Bestandskaeufern)"
+    ],
+    "access_mode": "offen-Download",
+    "access_detail": "Voll oeffentlich",
+    "freshness": "Datei: monatlich. API: taeglich. Trigger-Latenz aus Meldepflicht: Neueintrag spaetestens 2 Wochen nach Inbetriebnahme; Inbetriebnahmedatum ist als Feld enthalten -> Frisch-Filter moeglich.",
+    "trigger_strength": 3,
+    "expansion_value": 4,
+    "competition": "Rohdaten werden breit weiterverwendet (GoingElectric, Chargemap, MobiData-BW, diverse Lade-Apps, Forschung/EWI/NOW) — also als ABDECKUNGSDATEN stark frequentiert. Als FRISCH-getriggerte B2B-Lead-Pipeline (neuer Ladepunkt-Betreiber -> Verkauf an EMP/Backend/Wartung) ist KEIN spezialisierter Anbieter sichtbar; Datenkaeufer fokussieren auf Nutzer-Apps/Standortplanung, nicht auf Vertriebsleads. -> Lead-Nische frei.",
+    "best_urls": [
+      "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/E-Mobilitaet/Ladesaeulenkarte/start.html",
+      "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/E-Mobilitaet/Schnittstellen/start.html",
+      "https://mobidata-bw.de/dataset/e-ladesaulen",
+      "https://www.govdata.de/suche/daten/liste-der-ladesaulen1dd35"
+    ],
+    "key_fields": [
+      "Betreiber (Firmenname, namentlich benannt)",
+      "Strasse",
+      "Hausnummer",
+      "Adresszusatz",
+      "Postleitzahl",
+      "Ort",
+      "Bundesland",
+      "Kreis/kreisfreie Stadt",
+      "Breitengrad",
+      "Laengengrad",
+      "Inbetriebnahmedatum (Trigger-Feld!)",
+      "Anschlussleistung [kW]",
+      "Art der Ladeeinrichtung (Normal/Schnell)",
+      "Anzahl Ladepunkte",
+      "Steckertypen 1-4",
+      "P1-P4 [kW]",
+      "Public Key 1-4"
+    ],
+    "has_contact_or_address": "teilweise",
+    "legal_flag": "Quelle CC BY 4.0 (Namensnennung Pflicht); B2B-Firmendaten, aber Anreicherung mit Ansprechpartner/Telefon = personenbezogen -> DSGVO/UWG (Werbeansprache) im Einzelfall pruefen.",
+    "tool_calls": [
+      {
+        "tool": "WebSearch",
+        "query": "Bundesnetzagentur Ladesäulenregister öffentliche Ladepunkte Download CSV Datensatz Betreiber",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "Ladesäulenregister Bundesnetzagentur Datenfelder Standort Betreiber Adresse Anzeigepflicht Wallbox Meldepflicht Netzbetreiber",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/E-Mobilitaet/Ladesaeulenkarte/start.html",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/E-Mobilitaet/Schnittstellen/start.html",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://mobidata-bw.de/dataset/e-ladesaulen",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "Ladesäulenregister CSV Spalten Inbetriebnahmedatum Betreiber Straße Hausnummer Anschlussleistung Steckertypen",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "Ladesäulenregister Daten Leads neue Ladepunkte Betreiber Verkauf E-Mobility Anbieter Dienstleister Anreicherung",
+        "status": "ok"
+      }
+    ],
+    "verification": {
+      "holds": "ja",
+      "notes": "Bewertung haelt im Kern stand; nur kleine Praezisierungen, keine Korrektur der Felder access_mode/freshness/expansion_value.\n\n(a) ACCESS = bestaetigt. access_mode='offen-Download' ist korrekt UND sogar etwas unterspezifiziert: Es gibt (1) freien Datei-Download (CSV ~46 MB, XLSX ~26 MB, Stand 22.04.2026) unter CC-BY 4.0 bzw. Datenlizenz Deutschland Namensnennung, KEIN Login; PLUS (2) eine OEFFENTLICHE REST-Webservice-Schnittstelle (JSON und XML) der BNetzA. Lesezugriff auf die oeffentliche Schnittstelle erfordert laut BNetzA-Seite keine Registrierung (nur Importer/Exporter-Funktionen fuer Betreiber brauchen Kontakt zu ladesaeulenregister@bnetza.de). -> 'offen-Download' richtig; man koennte sogar auf 'offen-Download + offene API' aufwerten.\n\n(b) FRESHNESS = bestaetigt. Datei monatlich, Webservice 'einmal taeglich aktualisiert' — exakt wie behauptet. Meldepflicht: Neueintrag spaetestens 2 Wochen nach Inbetriebnahme (zusaetzlich: Ausserbetriebnahme + Betreiberwechsel unverzueglich) — bestaetigt. WICHTIG/load-bearing: 'Inbetriebnahmedatum' ist ein expliziter Spalten-Feldname in der Liste (neben Betreiber, vollstaendiger Adresse, Geo-Koordinaten, Leistung, Steckertyp) -> Frisch-Filter ist real moeglich. Trigger-Latenz-Argument haelt.\n\n(c) COMPETITION = bestaetigt (mit Vorsicht). Rohdaten werden breit als ABDECKUNGSDATEN weiterverwendet (MobiData-BW, GovData, BDEW-ladesaeulenregister.de, diverse Lade-Apps) — bestaetigt. Es wurde KEIN spezialisierter Anbieter gefunden, der frisch-getriggerte B2B-Vertriebsleads daraus baut (neuer Ladepunkt-Betreiber -> Verkauf an EMP/Backend/Wartung). Die sichtbare Weiterverwendung zielt auf Nutzer-Apps/Standortplanung. -> Lead-Nische plausibel frei. ABER: 'kein Anbieter sichtbar' ist ein Negativbefund (Abwesenheit von Beweis, nicht Beweis der Abwesenheit) -> single-source/low-confidence-Floor.\n\nNUANCE (kein Widerspruch zur Bewertung, aber fuer Lead-Qualitaet relevant): BNetzA-Abdeckung ist UNVOLLSTAENDIG — nur Betreiber, die das Anzeigeverfahren abgeschlossen UND der Veroeffentlichung zugestimmt haben, erscheinen. Damit ist die oeffentliche Datei keine luckenlose 'jeder neue Betreiber'-Quelle. Der Betreiber ist als Firmenname enthalten, aber direkter Ansprechpartner/Telefon ist NICHT im Datensatz -> Anreicherung wie bei MaStR weiterhin noetig. DSGVO-Flag (1 Zeile): Betreiber sind ueberwiegend Unternehmen; bei Einzel-/Kleinstbetreibern koennten personenbezogene Daten beruehrt sein -> B2B-Direktansprache rechtlich pruefen, nicht Teil dieser Recherche.\n\nexpansion_value=4 bleibt plausibel: starker, frischer, offener Trigger mit klarem neuem Kaeufer-Cluster (EMP/Roaming/Backend/Wartung), aber gedaempft durch Abdeckungsluecken und fehlenden Direktkontakt im Rohdatensatz.",
+      "corrected_access_mode": "offen-Download (bestaetigt) — ergaenzend: zusaetzlich oeffentliche REST-API (JSON/XML), kein Login fuer Lesezugriff. Praeziser: 'offen-Download + offene API'.",
+      "corrected_freshness": "Bestaetigt, keine Korrektur noetig: Datei monatlich; Webservice/REST-API taeglich. Meldepflicht Neueintrag <=2 Wochen nach Inbetriebnahme (Ausserbetriebnahme/Betreiberwechsel unverzueglich). 'Inbetriebnahmedatum' ist expliziter Spaltenname -> Frisch-Filter real.",
+      "competition_check": "Bestaetigt: Rohdaten breit als Abdeckungsdaten genutzt (MobiData-BW, GovData, BDEW-Verzeichnis, Lade-Apps). KEIN frisch-getriggerter B2B-Lead-Anbieter (neuer CPO -> EMP/Backend/Wartung) sichtbar -> Lead-Nische plausibel frei, aber Negativbefund (low/single-source).",
+      "evidence_urls": [
+        "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/E-Mobilitaet/Ladesaeulenkarte/start.html",
+        "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/E-Mobilitaet/Schnittstellen/artikel.html",
+        "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/E-Mobilitaet/FAQ/artikel.html",
+        "https://www.bundesnetzagentur.de/DE/Sachgebiete/ElektrizitaetundGas/Unternehmen_Institutionen/HandelundVertrieb/Ladesaeulen/Anzeige_Ladepunkte_node.html",
+        "https://mobidata-bw.de/dataset/e-ladesaulen",
+        "https://www.govdata.de/suche/daten/liste-der-ladesaulen1dd35"
+      ],
+      "tool_calls": [
+        {
+          "tool": "WebSearch",
+          "query": "Bundesnetzagentur Ladesäulenregister Download CSV Ladesäulenkarte öffentlich",
+          "status": "ok"
+        },
+        {
+          "tool": "WebSearch",
+          "query": "Ladesäulenregister Bundesnetzagentur Inbetriebnahmedatum Anzeige Meldepflicht zwei Wochen",
+          "status": "ok"
+        },
+        {
+          "tool": "WebSearch",
+          "query": "neue Ladepunkt Betreiber Leads Vertrieb CPO Akquise Bundesnetzagentur Ladesäulenregister Datenanbieter",
+          "status": "ok"
+        },
+        {
+          "tool": "WebFetch",
+          "query": "Ladesaeulenkarte/start.html - Download/API/Felder/Lizenz",
+          "status": "ok"
+        },
+        {
+          "tool": "WebFetch",
+          "query": "Schnittstellen/artikel.html - REST-API JSON/XML, taeglich, Auth",
+          "status": "ok"
+        },
+        {
+          "tool": "WebFetch",
+          "query": "mobidata-bw.de/dataset/e-ladesaulen - Felder/Update/Lizenz",
+          "status": "ok"
+        },
+        {
+          "tool": "WebSearch",
+          "query": "Ladesäulenregister Liste Spalten Inbetriebnahmedatum CSV Bundesnetzagentur Felder",
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "source_name": "netztransparenz.de — EEG-Anlagenstammdaten & EEG-Bewegungsdaten der Übertragungsnetzbetreiber (ÜNB)",
+    "category": "D6 Anreicherung",
+    "unlocks": [
+      "Anreicherung bestehender PV/Wind-Leads um reale Vergütungskategorie (Einspeisevergütung vs. Marktprämie vs. Mieterstrom) -> Identifikation von Direktvermarktungs-faehigen Anlagen",
+      "Anreicherung um tatsaechlich eingespeiste Strommenge/Jahr pro Anlagenschluessel -> Groessen-/Ertrags-Scoring fuer Speicher- und Versicherungsleads",
+      "Repowering-Filter ueber Inbetriebnahmedatum (alte Anlagen nahe EEG-Foerderende, Post-EEG/Ue20) -> Repowering-Anbieter als moeglicher Kaeufer",
+      "Hinweis-Signal fuer Direktvermarkter (Anlagen noch in fester Einspeiseverguetung = Wechselkandidaten) -- aber datenbedingt schwach (s.u.)"
+    ],
+    "access_mode": "offen-Download",
+    "access_detail": "Frei und ohne Login als ZIP-komprimierte CSV pro Regelzone (4 UENB) downloadbar unter netztransparenz.de > EEG > EEG-Jahresabrechnungen > EEG-Anlagenstammdaten bzw. EEG-Bewegungsdaten; separate Legende (XLSX) je Datensatz; Dateigroessen je UENB ca. 14-35 MB. Direkte Links, kein Scraping noetig. Zusaetzlich existiert eine netztransparenz-API (separates Portal) fuer ausgewaehlte Datensaetze. Bewegungsdaten nur bis Ende des Folgejahres verfuegbar (loeschen rollierend).",
+    "freshness": "statisch (jaehrlich, 15. September fuer das VORJAHR; Stand 31.12. des Abrechnungsjahres -> ca. 9-21 Monate Verzug; KEIN Echtzeit-Trigger)",
+    "key_fields": [
+      "Anlagenschluessel (ID)",
+      "Energietraeger (Solar/Wind/Biomasse/...)",
+      "Anlagentyp",
+      "installierte Leistung (kW)",
+      "Inbetriebnahmedatum",
+      "Standort (PLZ/Gemeinde; exakte Adresse Strasse+Hausnr. NUR ab >30 kW, kleiner redigiert)",
+      "Bewegungsdaten: eingespeiste Strommenge je Monat, Verguetungskategorie (Einspeiseverguetung/Marktpraemie/Mieterstromzuschlag/Ausfallverguetung/Sonstiges), Verguetungsbetrag je Anlagenschluessel"
+    ],
+    "has_contact_or_address": "teilweise",
+    "trigger_strength": 2,
+    "expansion_value": 2,
+    "competition": "Klassischer Re-User war energymap.info (Greenpeace Energy, inzwischen veraltet/eingestellt). Daten flossen historisch auch in MaStR-Aufbereitung ein. Kommerzielle Energiemarkt-Analysten (z.B. EnergyBrainpool, enervis, Energy Brainpool, Marktstammdaten-Aggregatoren) und Direktvermarkter nutzen Bewegungs-/Stammdaten fuer Markt-/Mengenanalysen, aber NICHT als Frische-Lead-Quelle. Als reines Lead-Trigger-Produkt praktisch frei.",
+    "best_urls": [
+      "https://www.netztransparenz.de/de-de/Erneuerbare-Energien-und-Umlagen/EEG/EEG-Abrechnungen/EEG-Jahresabrechnungen/EEG-Anlagenstammdaten",
+      "https://www.netztransparenz.de/de-de/Erneuerbare-Energien-und-Umlagen/EEG/EEG-Abrechnungen/EEG-Jahresabrechnungen/EEG-Bewegungsdaten",
+      "https://www.transnetbw.de/de/eeg-kwkg/eeg/eeg-anlagendaten"
+    ],
+    "feasibility_notes": "Technisch trivial nutzbar (offene CSV, klare Legende). ABER fuer das Frisch-Trigger-Geschaeftsmodell schwach: (1) Jaehrliche Veroeffentlichung mit 9-21 Monaten Verzug = kein heisses Signal, MaStR ist hier strikt ueberlegen (near-realtime + Betreibername). (2) Kein Betreibername, kein Kontakt/Telefon, exakte Adresse nur >30 kW -> Anreicherung zu Ansprechpartner unmoeglich allein aus dieser Quelle; muss ueber Anlagenschluessel/Adresse mit MaStR gejoint werden. (3) Echter Mehrwert = ANREICHERUNG: pro Anlage reale eingespeiste Strommenge (Ertrag/Groesse) und Verguetungsregime (feste EEG-Verguetung vs. Marktpraemie). Das macht bestehende PV/Wind-Leads wertvoller (Ertrags-Scoring fuer Speicher/Versicherung; Direktvermarktungs-Kandidaten = noch in fester Verguetung; Repowering-Kandidaten = altes Inbetriebnahmedatum). Empfehlung: NICHT als neuer Trigger, sondern als Join-/Enrichment-Layer auf MaStR-IDs behandeln. Join-Schluessel zwischen MaStR und netztransparenz-Anlagenschluessel ist nicht 1:1 -> Matching ueber Adresse/Leistung/IBN-Datum noetig (Aufwand mittel).",
+    "legal_flag": "Oeffentliche Pflichtveroeffentlichung der UENB (EnFG/EEG-Transparenz); Adressen <=30 kW aus Datenschutzgruenden bereits redigiert -> Restdaten weitgehend unkritisch, Re-Use fuer B2B-Lead-Anreicherung pruefen (DSGVO bei Verknuepfung mit Personendaten).",
+    "tool_calls": [
+      {
+        "tool": "WebSearch",
+        "query": "netztransparenz.de EEG Anlagenstammdaten Bewegungsdaten Download Übertragungsnetzbetreiber",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "netztransparenz EEG Anlagenstammdaten Felder Standort Adresse Betreiber Download",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.netztransparenz.de/de-de/Erneuerbare-Energien-und-Umlagen/EEG/EEG-Abrechnungen/EEG-Jahresabrechnungen/EEG-Anlagenstammdaten",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.transnetbw.de/de/eeg-kwkg/eeg/eeg-anlagendaten",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.netztransparenz.de/de-de/Erneuerbare-Energien-und-Umlagen/EEG/EEG-Abrechnungen/EEG-Jahresabrechnungen/EEG-Bewegungsdaten",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "netztransparenz EEG Anlagenstammdaten Adresse erst ab 30 kW Datenschutz Inbetriebnahme Geokoordinaten Spalten Legende",
+        "status": "ok"
+      }
+    ]
+  },
+  {
+    "source_name": "MaStR Gesamtdatenexport / Webdienst-API (Bundesnetzagentur / Marktstammdatenregister)",
+    "category": "D1 MaStR-Neusignal",
+    "unlocks": [
+      "Basis-Infrastruktur fuer ALLE Trigger-Produkte (jede neue Strom-/Gas-Anlage in DE)",
+      "Gewerbe-PV-Nachruest-Leads (Speicher-Anbieter, PV-Versicherer) ueber Org-Betreiber mit Adresse",
+      "Neue Anlagentypen als Trigger: Wind, Wasser, Biomasse, KWK/BHKW, Batteriespeicher selbst, Notstrom/Verbrennung, Wasserstoff",
+      "Inbetriebnahme-/Erweiterungs-Datum als Frische-Filter (heisse Neueintraege taeglich)",
+      "Stilllegungs-/Plan-Anlagen (geplante Inbetriebnahme) als Pre-Sales-Signal"
+    ],
+    "access_mode": "offen-Download",
+    "access_detail": "Gesamtdatenexport: kostenlos, oeffentlich, ohne Login als ZIP/XML downloadbar unter marktstammdatenregister.de/MaStR/Datendownload; aktuell ca. 2,9 GB komprimiert, ein XML pro Objekttyp; Lizenz Datenlizenz Deutschland Namensnennung 2.0 (kommerzielle Nutzung erlaubt). KEINE serverseitigen Filter im Export (alles-oder-nichts, lokal verarbeiten; Tools: open-MaStR Python, github bundesAPI/marktstammdaten-api, ds.marktstammdatenregister.dev). Zusaetzlich: Webdienst/SOAP-API (marktstammdatenregister.de/MaStRApi) oeffentlich, Webdienst-Key noetig, 100.000 Calls/Tag, TLS1.2, WSDL verfuegbar; Preis nicht ausgewiesen (faktisch kostenlos).",
+    "freshness": "taeglich",
+    "trigger_strength": 3,
+    "expansion_value": 5,
+    "competition": "Roh-Quelle, die der Kaeufer selbst auch frei abrufen koennte -> reine Datenabgabe hat keinen Moat. Tooling/Mirrors existieren (open-MaStR/OpenEnergyPlatform, marktstammdatenregister-dev/mastr, bundesAPI). Reine MaStR-Auswertungen werden von vielen Solar-/Energie-Tools gemacht (z.B. Memodo-Werkzeug). Differenzierung NUR ueber Frische, Gebiets-Exklusivitaet und Anreicherung (Telefon/Ansprechpartner stehen NICHT im Export).",
+    "best_urls": [
+      "https://www.marktstammdatenregister.de/MaStR/Datendownload",
+      "https://www.marktstammdatenregister.de/MaStRHilfe/subpages/webdienst.html",
+      "https://www.marktstammdatenregister.de/MaStRHilfe/files/gesamtdatenexport/Dokumentation%20MaStR%20Gesamtdatenexport/Dokumentation%20MaStR%20Gesamtdatenexport.pdf",
+      "https://github.com/bundesAPI/marktstammdaten-api",
+      "https://www.marktstammdatenregister.de/MaStRHilfe/subpages/schutzFreigabe.html"
+    ],
+    "key_fields": [
+      "MaStR-Nummer (Einheit/Akteur)",
+      "Anlagentyp (PV/Wind/Speicher/Biomasse/KWK etc.)",
+      "Bruttoleistung/Nettoleistung kWp",
+      "Inbetriebnahmedatum",
+      "geplante Inbetriebnahme / Betriebsstatus (in Planung/in Betrieb/stillgelegt)",
+      "Standort: PLZ, Ort, Strasse+Hausnr (bei >=30 kWp / Organisationen)",
+      "Betreiber-Name (nur Organisationen: GmbH/GbR/Behoerde)",
+      "Netzbetreiber",
+      "Bundesland/Gemeindeschluessel",
+      "Speicher-Nutzbare Kapazitaet (bei Batteriespeichern)"
+    ],
+    "has_contact_or_address": "teilweise",
+    "legal_flag": "Lizenz erlaubt kommerzielle Nutzung (DL-DE-BY 2.0, Namensnennung); natuerliche Personen + Anlagen <30 kWp werden NICHT veroeffentlicht, Org-Adressen schon -> bei Anreicherung/Direktansprache DSGVO/UWG-Werbeeinwilligung pruefen.",
+    "feasibility_notes": "Sehr leicht beschaffbar (kostenloser Download, taeglich 5:00 Uhr, dokumentiertes XML-Schema, fertige Open-Source-Parser). Kernarbeit liegt NICHT im Zugang, sondern: (1) Delta-Diff zweier Tagesstaende -> echte Neueintraege als Trigger erkennen; (2) Filter auf Gewerbe-Org-Betreiber mit Adresse; (3) Anreicherung Telefon/Ansprechpartner via Handelsregister/Unternehmensdaten, da Kontakt im MaStR NICHT enthalten ist (nur Org-Name+Adresse). Strategisch: MaStR ist die Basis-Infrastruktur, der Wert entsteht erst durch Frische-Erkennung + Anreicherung + Exklusivitaet.",
+    "tool_calls": [
+      {
+        "tool": "WebSearch",
+        "query": "Marktstammdatenregister Gesamtdatenexport Download API Webdienst BNetzA",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "MaStR Gesamtdatenexport XML Aktualisierungsfrequenz täglich Felder",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.marktstammdatenregister.de/MaStR/Datendownload",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.marktstammdatenregister.de/MaStRHilfe/subpages/webdienst.html",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "Marktstammdatenregister Datenfelder Betreiber Name Adresse personenbezogene Daten geschwärzt natürliche Person",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "Marktstammdatenregister Leads PV-Anlagen Adressen kaufen Anbieter Solar Vertrieb Datenanbieter",
+        "status": "ok"
+      }
+    ],
+    "verification": {
+      "holds": "ja",
+      "notes": "Adversarische Pruefung der Quellen-Bewertung \"MaStR Gesamtdatenexport / Webdienst-API\". Alle drei load-bearing Punkte bestaetigt; expansion_value=5 plausibel, weil der Wert NICHT in den Rohdaten, sondern in Frische+Exklusivitaet+Anreicherung liegt. Korrektur: keine substanzielle noetig, nur Praezisierungen.\n\n(a) ACCESS_MODE = offen-Download: BESTAETIGT. Gesamtdatenexport ist ohne Registrierung frei downloadbar (XML in ZIP, aktueller Export 03.06.2026 ~243,6 MB), Lizenz \"Datenlizenz Deutschland Namensnennung 2.0\" (Attribution, freie Weiterverwendung erlaubt -> kommerzielle Nutzung der Daten zulaessig, mit Namensnennung). Zusaetzlich oeffentlicher SOAP-Webdienst (www.marktstammdatenregister.de/MaStRApi); fuer fast alle Funktionen ist allerdings ein Webdienst-Key/registrierter User noetig (kleine Korrektur zur Pauschalaussage \"frei abrufbar\": Bulk-Download = anonym frei, API = key-pflichtig). Praezisere Bezeichnung: 'offen-Download (Bulk, anonym) + API (key-pflichtig)'.\n\n(b) FRESHNESS = taeglich: BESTAETIGT, sogar exakt. Direkt von der MaStR-Datendownload-Seite: Datendownload wird i.d.R. um 5:00 Uhr auf den aktuellen Datenstand aktualisiert. Also taeglich ~05:00 Uhr. Frische-Vorsprung des Lead-Geschaefts liegt damit allein in Geschwindigkeit der Verarbeitung/Anreicherung NACH 05:00, nicht im Quell-Update.\n\n(c) COMPETITION = Roh-Quelle ohne Moat, Tooling/Mirrors existieren, viele Auswertungen: BESTAETIGT und sogar verschaerft. Bestaetigte reale Akteure: open-MaStR (OpenEnergyPlatform, GitHub Python-Paket Download+Process), bundesAPI/marktstammdaten-api (GitHub), marktstammdaten.api.bund.dev (OpenAPI), open-mastr.readthedocs.io. Memodo-Werkzeug BESTAETIGT (memodo.de/m/werkzeuge/marktstammdatenregister/) plus monatliche MaStR-Marktanalysen (mit M. Agrusow). Zusatzbefund: Es existiert bereits ein DICHTES kommerzielles PV-/Speicher-Lead-Oekosystem mit teils EXKLUSIVEN, telefonisch vorqualifizierten Leads inkl. Gewerbe-PV: leadsnavigator.de (100% telefonisch vorqualifiziert), energy-leads.com (exklusive Gewerbedach-/Investoren-Anfragen, Dachflaeche >=500 m2), leospardo.de (Lead-Typen u.a. Gewerbe-PV, PV+Speicher), energie-leads24.de. Diese verkaufen aber INTENT-Leads (Interessenten, die anfragen), nicht TRIGGER-Leads aus MaStR-Neuanmeldungen -> der MaStR-Trigger-Ansatz (Betrieb hat GERADE PV gebaut -> Speicher-Nachruest-/Versicherungs-Bedarf) ist im gefundenen Oekosystem NICHT explizit als Produkt belegt = potenzielle Luecke, stuetzt expansion_value.\n\nWICHTIGE EINSCHRAENKUNG zur Anreicherungs-These (Telefon/Ansprechpartner nicht im Export): BESTAETIGT als Differenzierer, ABER mit Datenschutz-Caveat (nur 1-Zeilen-Flag wie verlangt): Personen-/Standortdaten von Einheiten <30 kWp werden NICHT veroeffentlicht, und veroeffentlicht werden ohnehin nur PLZ+Ort, NIE Strasse/Hausnummer. -> Gewerbe-PV (typ. >30 kWp) ist abgedeckt, aber die exakte Adresse fuer die Anreicherung muss via Betreiber-Firmenname (juristische Person ist sichtbar) + externe Firmen-/Handelsregister-Quellen rekonstruiert werden. Das ERHOEHT den Anreicherungs-Aufwand und damit den Moat (gut fuers Geschaeftsmodell), aber die These \"Adresse steht im Export, nur Telefon fehlt\" waere zu optimistisch. 1-Zeilen-DSGVO-Flag: Veroeffentlichung der MaStR-Betreiberdaten ist gesetzlich gedeckt; Weiterverarbeitung zu B2B-Kaltakquise-Leads braucht eigene Rechtsgrundlage (UWG/DSGVO) -> separat pruefen, hier nicht vertieft.\n\nFazit: Bewertung haelt (ja). access_mode praezisieren auf 'offen-Download (Bulk, anonym, Datenlizenz DE) + API key-pflichtig'. freshness bleibt 'taeglich (~05:00)'. Moat-Aussage korrekt; zusaetzlich ist der spezifische MaStR-Neuanmeldungs-Trigger-fuer-B2B-Speicher/Versicherung im Markt noch nicht sichtbar besetzt.",
+      "corrected_access_mode": "offen-Download (Gesamtdatenexport: XML/ZIP, anonym & kostenlos, Datenlizenz Deutschland 2.0 = kommerz. Nutzung mit Namensnennung) + SOAP/REST-Webdienst-API (key-pflichtig fuer fast alle Funktionen)",
+      "corrected_freshness": "taeglich (Gesamtdatenexport i.d.R. ~05:00 Uhr aktualisiert)",
+      "competition_check": "BESTAETIGT als Roh-Quelle ohne Moat. Reale Tools/Mirrors verifiziert: open-MaStR (OpenEnergyPlatform), bundesAPI/marktstammdaten-api, marktstammdaten.api.bund.dev, open-mastr.readthedocs.io; Memodo-Werkzeug + MaStR-Marktanalysen bestaetigt. Kommerz. PV-Lead-Anbieter mit Gewerbe-PV existieren (leadsnavigator.de, energy-leads.com, leospardo.de, energie-leads24.de) - verkaufen aber INTENT-Anfragen, NICHT MaStR-Neuanmeldungs-TRIGGER. Der spezifische Trigger-Ansatz fuer Speicher-Nachruestung/Versicherung scheint noch unbesetzt -> stuetzt expansion_value=5.",
+      "evidence_urls": [
+        "https://vorschau.marktstammdatenregister.de/MaStR/Datendownload",
+        "https://www.marktstammdatenregister.de/MaStRHilfe/subpages/webdienst.html",
+        "https://github.com/OpenEnergyPlatform/open-MaStR",
+        "https://github.com/bundesAPI/marktstammdaten-api",
+        "https://marktstammdaten.api.bund.dev/",
+        "https://www.memodo.de/m/werkzeuge/marktstammdatenregister/",
+        "https://www.photovoltaik.info/oeffentliche-daten-pv-anlage-mastr/",
+        "https://leadsnavigator.de/photovoltaik-leads",
+        "https://energy-leads.com/",
+        "https://leospardo.de/fachpartner/photovoltaik-leads-kaufen/"
+      ],
+      "tool_calls": [
+        {
+          "tool": "WebSearch",
+          "query": "Marktstammdatenregister Gesamtdatenexport Download API Webdienst öffentlich",
+          "status": "ok"
+        },
+        {
+          "tool": "WebSearch",
+          "query": "MaStR Daten Leads Photovoltaik Vertrieb Telefon Ansprechpartner anreichern",
+          "status": "ok"
+        },
+        {
+          "tool": "WebFetch",
+          "query": "vorschau.marktstammdatenregister.de/MaStR/Datendownload - Frische/Frequenz/kostenlos",
+          "status": "ok"
+        },
+        {
+          "tool": "WebSearch",
+          "query": "MaStR Auswertung Tool Gewerbe PV kommerziell Anbieter",
+          "status": "ok"
+        },
+        {
+          "tool": "WebSearch",
+          "query": "Memodo Marktstammdatenregister Tool Auswertung Karte",
+          "status": "ok"
+        },
+        {
+          "tool": "WebSearch",
+          "query": "Gewerbe PV Neuanmeldungen Leads kaufen Batteriespeicher Nachruestung MaStR",
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "source_name": "Bauantraege / Baugenehmigungen Open-Data (Laender/Kommunen, govdata.de; Schwerpunkt Hamburg Transparenzportal)",
+    "category": "D3 Bau",
+    "unlocks": [
+      "PV/Solar-Installateure (Neubau-Dach frueh, vor Dachdecker-Auftrag)",
+      "Waermepumpe/SHK-Betriebe (Heizungswahl steht im Neubau noch offen)",
+      "Bautraeger/Generalunternehmer/Fertighaus-Anbieter",
+      "Gebaeude-/Bauleistungsversicherung & Bauherren-Haftpflicht",
+      "Bau-/Immobilienfinanzierung & Baufinanzierungsvermittler",
+      "Handwerk allgemein (Elektro, Fenster, Daemmung, Estrich)"
+    ],
+    "access_mode": "offen-Download / API (NUR Hamburg substantiell); sonst statisch-aggregiert; Einzelvorgang sonst nicht-oeffentlich/Scrape",
+    "access_detail": "Zwei voellig verschiedene Datentypen unter gleichem Label. (1) GovData.de + destatis + Statistik-Aemter Laender: 'Baugenehmigungen' sind AGGREGIERTE Statistiken (Anzahl Wohnungen/Gebaeude pro Gemeinde pro Jahr/Monat, CSV, DL-DE-BY-2.0) - KEINE Einzeladressen, KEIN Bauherr, als Trigger WERTLOS. ca. 1.788 GovData-Treffer, Top-Lieferant Schleswig-Holstein, alle aggregiert. (2) AUSNAHME Hamburg: Das Hamburgische Transparenzgesetz zwingt zur Veroeffentlichung EINZELNER Baugenehmigungen -> ca. 39.500 Einzel-Baugenehmigungen im Transparenzportal (suche.transparenz.hamburg.de, Filter extras_registerobject_type=baugenehm), als PDF, mit CKAN-2.9.x JSON-API (transparenz.hamburg.de/api), DL-konform abrufbar. Vorhaben-Beschreibung + Datum + Flurstueck/Baublock im Metadatensatz; Bauherr-Name i.d.R. im PDF, nicht konsistent im Titel; Strasse muss aus Flurstueck/Gemarkung geocodet werden. Andere Bundeslaender (NRW, Bayern) bieten nur Verfahrens-Infos/Statistik, KEINE Einzel-Open-Data. Generischer Fallback ueberall: Bauschild auf der Baustelle (per Bauordnung Pflicht-Aushang mit Bauherr-Name+Adresse, Bauleitung) - oeffentlich, aber nur vor-Ort/physisch erfassbar, nicht zentral abrufbar.",
+    "freshness": "Hamburg: nahezu realtime/taeglich (neueste Eintraege wenige Tage alt, Ende Mai 2026 beobachtet). destatis/GovData-Aggregat: monatlich/jaehrlich, fuer Trigger irrelevant.",
+    "trigger_strength": 4,
+    "expansion_value": 4,
+    "competition": "Builder-/Bau-Lead-Markt wird von INTENT/Konfigurator-Modellen dominiert (Aroundhome, DAA/TapTapHome/daa.net, Fertighaus-QualityGuide, massivhaus.de) - NICHT auf Basis amtlicher Baugenehmigungs-Daten. LeadScraper verkauft Bauunternehmen-Adresslisten (Firmen, nicht Bauvorhaben). Ein Produkt 'frische Einzel-Baugenehmigung als Trigger pro Gebiet' auf Basis Hamburg-Transparenzportal scheint NICHT besetzt -> weisser Fleck.",
+    "best_urls": [
+      "https://suche.transparenz.hamburg.de/?extras_registerobject_type=baugenehm&sort=publishing_date+desc",
+      "https://transparenz.hamburg.de/api-796358",
+      "https://transparenz.hamburg.de/ckan-634940",
+      "https://www.govdata.de/suche?q=Baugenehmigungen",
+      "https://www.destatis.de/DE/Themen/Branchen-Unternehmen/Bauen/_inhalt.html"
+    ],
+    "access_mode_detail_note": "siehe access_detail",
+    "key_fields": [
+      "Vorhaben-Beschreibung/Art (z.B. Neubau Mehrfamilienhaus 10 WE, Ersatzneubau, Dachausbau)",
+      "Veroeffentlichungs-/Genehmigungsdatum",
+      "Flurstueck / Baublock / Gemarkung (Adresse ableitbar via Geocoding)",
+      "Aktenzeichen",
+      "Bauherr-Name (im PDF, nicht konsistent in Metadaten)",
+      "Kategorie/Thema",
+      "PDF-Dokument-Link"
+    ],
+    "has_contact_or_address": "teilweise (Adresse via Flurstueck/Gemarkung ableitbar; Bauherr-Name meist im PDF; KEIN Telefon/E-Mail -> Anreicherung noetig)",
+    "legal_flag": "DSGVO/Personenbezug bei Bauherr-Namen aus Transparenzportal; Veroeffentlichung qua HmbTG erlaubt, aber gewerbliche Weitervermarktung/Kaltakquise (UWG/Werbeeinwilligung) gesondert pruefen - 1-Zeilen-Flag, nicht vertieft.",
+    "feasibility_notes": "Hamburg sofort umsetzbar: CKAN-JSON-API + PDF-Parsing (Bauherr/Art/Adresse extrahieren), Geocoding aus Flurstueck. Schwaeche: Hamburg-only (geringe Flaeche), Bauherr-Telefon fehlt -> Enrichment-Schritt (Tel-Recherche) noetig; Skalierung auf andere Laender scheitert an fehlender Einzel-Open-Data (nur Hamburg per Transparenzgesetz). Bremen/Schleswig-Holstein als naechste Pruef-Kandidaten (aehnliche Transparenz-Ambition). Bauschild-Erfassung skaliert physisch schlecht. Trigger sehr frueh (Genehmigung vor Baubeginn = ideal fuer SHK/PV/Finanzierung/Versicherung).",
+    "tool_calls": [
+      {
+        "tool": "WebSearch",
+        "query": "Baugenehmigungen Open Data govdata.de Bundesland Datensatz download",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "Baugenehmigung Daten oeffentlich Bauherr Adresse Vorhaben kaufen Leads",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.govdata.de/daten/-/details/baugenehmigungen-neubau-und-baumassnahmen-an-bestehenden-gebauden-wohngebaude-wohnungen-raume-we20e9",
+        "status": "error"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "Bauschilder Bauvorhaben Anschlag oeffentliche Bekanntmachung Bauherr Adresse scrapen Leads PV Installateur",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.govdata.de/suche?q=Baugenehmigungen&sort=relevance_desc",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "Baugenehmigung Leads kaufen Adressen Neubau Bauherren Anbieter Deutschland Vertrieb",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "Bauvorhaben Karte Stadt offene Daten einzelne Bauantraege Adresse Vorhaben laufend Geoportal",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "Hamburg Berlin Bauvorhaben Open Data einzelne Baugenehmigung Adresse Bauantrag Transparenzportal",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://suche.transparenz.hamburg.de/?q=Baugenehmigung",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "Hamburg Transparenzportal Baugenehmigung API CKAN Datensatz herunterladen Bauherr Adresse PDF",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://suche.transparenz.hamburg.de/?extras_registerobject_type=baugenehm&sort=publishing_date+desc",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "NRW Baugenehmigung einzelne offene Daten Open Data Adresse Bauherr Land Bayern individuelle Bauvorhaben veroeffentlicht",
+        "status": "ok"
+      }
+    ],
+    "verification": {
+      "holds": "teilweise",
+      "notes": "Die Bewertung haelt nur teilweise. Korrekturen bei freshness und v.a. competition; access_mode grob ok mit Praezisierung.\n\n(a) ACCESS_MODE — weitgehend korrekt, aber zu optimistisch fuer Trigger-Zweck. Hamburg Transparenzportal laeuft auf CKAN 2.9.x mit echter API (suche.transparenz.hamburg.de/api/3/action), Downloads in XLSX/CSV(ZIP)/PDF, Metadaten als JSON/RDF/TTL etc. Das ist real offen. ABER: Die einzelnen MONATS-Datensaetze ('Baugenehmigungen in Hamburg im Monat X') sind statistische AGGREGAT-Berichte des Statistikamts Nord, KEINE Einzelvorgaenge mit Adresse/Bauherr. Die These 'Einzelvorgang = Trigger' setzt voraus, dass das Portal Einzel-Baugenehmigungen mit Standort liefert — das tut die Monatsreihe nicht (es sind Tabellen/Berichte). Einzel-Baugenehmigungen liegen als Dokumente im Informationsregister (ausgenommen reine Wohnnutzung <=5 WE), aber als PDF-Dokumente, nicht als strukturierter Feed. => Korrektur: 'offen-Download/API' stimmt formal, aber ein sauber strukturierter Einzelvorgang-mit-Standort-Feed ist NICHT trivial verfuegbar; es ist eher PDF-Dokumenten-Mining.\n\n(b) FRESHNESS — DEUTLICH ueberschaetzt. Die Behauptung 'nahezu realtime/taeglich, neueste Eintraege wenige Tage alt (Ende Mai 2026)' liess sich NICHT bestaetigen. Befund: Die granularen Monats-Datensaetze in der Trefferliste reichen sichtbar nur bis ~April 2016; die einzige mit 2026-Datum (19.02.2026) modifizierte Quelle ist das AGGREGAT 'Baugenehmigungen pro Bezirk' (seit 2011, Bezirks-Ebene, Geodaten WFS/WMS) — also genau das aggregierte, fuer Trigger irrelevante Format. Keine Evidenz fuer taegliche Einzelvorgang-Updates 'wenige Tage alt'. => Korrektur freshness auf: Aggregat aktuell gepflegt (zuletzt Feb 2026), aber granulare Einzel-/Monatsdaten NICHT nahezu-realtime; 'taeglich, wenige Tage alt' ist nicht belegt und vermutlich falsch fuer den Trigger-relevanten Layer.\n\n(c) COMPETITION — die zentrale Korrektur. Die These 'weisser Fleck, nicht besetzt' ist so NICHT haltbar. Es existieren etablierte Anbieter, die genau frische Einzel-Bauvorhaben + Entscheider-Kontakt verkaufen: DBI (Deutscher Baustellen-Informationsdienst, seit 1951, jetzt Teil von ibau/Infopro Digital) publiziert ~60.000 Bauvorhaben/Jahr KURZ VOR Ausschreibung — vom Einfamilienhaus bis Gewerbeobjekt — JE Vorhaben mit Adresse der Entscheider (Planer, Bauherr/privat). ibau (>1 Mio Bauprojekte, +50.000/Jahr) und DTAD (DACH, 'tausende Quellen nahezu in Echtzeit', Kontaktdaten von Bauherren/Architekten/Fachplanern) decken denselben Mechanismus ab: frisches Einzel-Bauvorhaben als Trigger + angereicherter Ansprechpartner, gebietsfilterbar. Der Unterschied zur These ist primaer die QUELLE (amtliches Transparenzportal vs. eigene Multi-Source-Recherche/Ausschreibungs-Vorfeld), nicht das Produkt. Das in der Bewertung genannte Intent/Konfigurator-Cluster (Aroundhome/DAA) ist korrekt als 'anderes Modell' beschrieben, aber die Bewertung uebersieht den DIREKT konkurrierenden Bauvorhaben-Trigger-Markt (DBI/ibau/DTAD). => 'weisser Fleck' = nein; der Trigger 'frisches Einzel-Bauvorhaben + Entscheider pro Gebiet' ist gut besetzt. Eine moegliche Nische bleibt nur, wenn man einen Kaeufer-Typ adressiert, den DBI/ibau/DTAD NICHT bedienen (die zielen auf bauausfuehrende Firmen/Handwerk; ein Kaeufer wie PV/Speicher/Versicherung der auf Baugenehmigung als Frueh-Signal will, koennte am Rand unbedient sein) — aber das ist eine schwaechere These als 'unbesetzt'.\n\nEXPANSION_VALUE: vorgeschlagene Senkung von 4 auf 2 (max 3). Begruendung: (i) bester Trigger-Layer (Einzelvorgang frisch) ist NICHT als sauberer offener Feed verfuegbar (PDF/Dokumenten-Mining, regional zersplittert ausser Hamburg), (ii) Frische des relevanten Layers nicht belegt, (iii) Markt durch DBI/ibau/DTAD stark besetzt — geringe Differenzierung ueber Datenquelle. Rest-Wert kommt nur aus evtl. unbedientem Kaeufer-Segment.\n\nDSGVO-Flag (1 Zeile): Baugenehmigungen koennen personenbezogene Daten (privater Bauherr) enthalten; kommerzieller Weiterverkauf von Entscheider-Kontakten = DSGVO/UWG-pruefpflichtig (separat zu klaeren).",
+      "corrected_access_mode": "offen-Download / echte CKAN-API NUR Hamburg; ABER trigger-relevanter Layer (Einzel-Baugenehmigung mit Standort/Bauherr) liegt nur als PDF-Dokument im Informationsregister (kein strukturierter Feed) — die strukturierten Datensaetze sind statistische Aggregate (Monatsberichte/Bezirks-Geodaten). Sonstige Laender/Kommunen: statisch-aggregiert; Einzelvorgang nicht-oeffentlich/Scrape.",
+      "corrected_freshness": "Nicht-bestaetigt / ueberschaetzt: Granulare Monats-/Einzeldaten sichtbar nur bis ~2016; einzige 2026-aktuelle Quelle (mod. 19.02.2026) ist das Bezirks-AGGREGAT (seit 2011) — fuer Trigger irrelevant. 'nahezu realtime/taeglich, wenige Tage alt' ist NICHT belegt. Aggregat-Pflege aktuell, aber kein nachweisbarer realtime-Einzelvorgang-Feed.",
+      "competition_check": "BESETZT, nicht weisser Fleck. DBI (Dt. Baustellen-Informationsdienst, seit 1951, jetzt ibau/Infopro Digital): ~60.000 Bauvorhaben/Jahr kurz vor Ausschreibung, je Vorhaben mit Entscheider-Adresse (Bauherr/Planer) — exakt der Mechanismus 'frisches Einzel-Bauvorhaben als Trigger + angereicherter Kontakt, gebietsfilterbar'. Zusaetzlich ibau (>1 Mio Projekte) und DTAD (DACH, 'nahezu Echtzeit', Bauherren/Architekten-Kontakte). Diese zielen auf bauausfuehrende Firmen/Handwerk als Kaeufer. Intent/Konfigurator-Cluster (Aroundhome/DAA) ist separat und korrekt beschrieben. Restnische nur fuer untypischen Kaeufer-Typ (z.B. PV/Speicher/Versicherer der Baugenehmigung als Fruehsignal will).",
+      "evidence_urls": [
+        "https://transparenz.hamburg.de/api-796358",
+        "https://suche.transparenz.hamburg.de/dataset/baugenehmigungen-in-hamburg-im-juni-2018?forceWeb=true",
+        "https://transparenz.hamburg.de/das-transparenzportal/informationsgegenstaende-796516",
+        "https://www.dtad.com/de/blog/baubeteiligte",
+        "https://www.bauakquise.de/",
+        "https://www.ibau.de/services-und-leistungen/bauprojekte/",
+        "https://www.fachzeitungen.de/zeitschrift-magazin-deutscher-baustellen-informationsdienst"
+      ],
+      "tool_calls": [
+        {
+          "tool": "WebSearch",
+          "query": "Hamburg Transparenzportal Baugenehmigungen Datensatz Download API",
+          "status": "ok"
+        },
+        {
+          "tool": "WebSearch",
+          "query": "Baugenehmigungen Lead Anbieter Bauvorhaben frische Daten verkaufen Vertrieb",
+          "status": "ok"
+        },
+        {
+          "tool": "WebSearch",
+          "query": "Bauvorhaben Daten Datenbank Bauantraege Bauleads Akquise Deutschland Anbieter",
+          "status": "ok"
+        },
+        {
+          "tool": "WebFetch",
+          "query": "transparenz.hamburg.de dataset list baugenehmigungen freshness/format",
+          "status": "ok"
+        },
+        {
+          "tool": "WebFetch",
+          "query": "dtad.com/de/blog/baubeteiligte - Einzelvorhaben+Kontakt+Frische",
+          "status": "ok"
+        },
+        {
+          "tool": "WebFetch",
+          "query": "transparenz.hamburg.de baugenehmigungen juni 2018 dataset content/date",
+          "status": "ok"
+        },
+        {
+          "tool": "WebSearch",
+          "query": "DBI Deutscher Baustellen-Informationsdienst Bauvorhaben Bauherren Kontakt",
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "source_name": "Gewerbeanmeldungen / Neugründungen als Adress- und Leadmarkt (DE)",
+    "category": "D4 Unternehmen",
+    "unlocks": [
+      "Versicherung (Gewerbe-Erstpolice / Betriebshaftpflicht / Inhaltsversicherung beim Start)",
+      "Bank/Leasing (Geschaeftskonto, Gruenderkredit, Fuhrpark-/Equipment-Leasing)",
+      "Steuerberater/Buchhaltungs-Software (DATEV/lexware/sevdesk, Mandantenakquise bei Neugruendung)",
+      "Software/SaaS & Telco (Website, Kasse/POS, Firmenhandy, Internetanschluss fuer neuen Standort)",
+      "Energie (Gewerbestromtarif fuer neue Betriebsstaette)"
+    ],
+    "access_mode": "kostenpflichtig",
+    "access_detail": "Zwei Ebenen. (1) ROHQUELLE: Das Gewerberegister beim Gewerbeamt ist NICHT frei oeffentlich/downloadbar (anders als MaStR/Handelsregister). Einfache Auskunft (Name, Adresse, Taetigkeit) ohne Pruefung; erweiterte Daten nur bei berechtigtem Interesse; behoerdliche Gruppenauskunft fuer determinierbare Personengruppen moeglich, aber teuer (ab ca. 76,50 EUR/Abfrage, Hessen) und nicht als Werbe-Massenexport gedacht. Praktisch nicht selbst skalierbar als Live-Feed. (2) FERTIGER MARKT: Zahlreiche Adressbroker verkaufen 'Neugruender/Neugruendungen'-Listen, die sie aus Handelsregister + Internet + Telefonverzeichnisse + Veroeffentlichungen rekonstruieren (NICHT 1:1 die Gewerbeamts-Anmeldung). Bezug per CSV/Excel-Export, teils tagesaktuelle Feeds/Abo. D.h. einkaufbar und weiterverkaufbar, aber kein exklusiver Rohdatenzugang.",
+    "freshness": "woechentlich",
+    "trigger_strength": 4,
+    "expansion_value": 3,
+    "competition": "Stark besetzter, reifer Markt. Konkrete Anbieter mit explizitem Neugruender-Produkt: Address-Base (address-base.de, 0,20-0,35 EUR/Adresse, Lieferung 24h, Felder Firmenname+Adresse+Gruendungsdatum), firmenadressenkaufen.de (auf neu registrierte Unternehmen spezialisiert, woechentlicher Rhythmus, 0,20-3,00 EUR/Datensatz, Felder inkl. Branche+Telefon; Seite zeitweise wegen DSGVO-Ueberarbeitung offline), Address Publisher (address-publisher.de, Neugruender/Existenzgruender kaufen ODER mieten), LeadLetter (leadletter.de, tagesaktuelle Neugruendungs-Identifikation + Briefversand-as-a-service, KI-Filter Branche/Region), neugeschaeft GmbH (Neugruendungen + Firmenveraenderungen-Monitoring Insolvenz/Loeschung/Umfirmierung), AdressMonster (ab 0,06 EUR). Differenzierung fuer uns nur ueber EXKLUSIVITAET pro Gebiet + bessere Anreicherung (Ansprechpartner/Telefon/Mobil), nicht ueber Rohzugang.",
+    "best_urls": [
+      "https://www.address-base.de/Adressen-von-Neugruendungen:_:905.html",
+      "https://firmenadressenkaufen.de/",
+      "https://www.leadletter.de/",
+      "https://address-publisher.de/neugruender-adressen.html",
+      "https://verwaltungsportal.hessen.de/en/leistung?leistung_id=L100001_9848759"
+    ],
+    "key_fields": [
+      "Firmenname",
+      "Strasse + Hausnummer",
+      "PLZ + Ort (genaue Geschaeftsadresse)",
+      "Gruendungs-/Anmeldedatum (Trigger)",
+      "Branche/Taetigkeit",
+      "Telefon (anbieterabhaengig, nicht immer)",
+      "Rechtsform (anbieterabhaengig)",
+      "Email/Website (teils, z.B. AdressMonster)"
+    ],
+    "has_contact_or_address": "teilweise",
+    "legal_flag": "DSGVO/UWG-sensibel: Telefonwerbung B2B nur bei mutmasslicher Einwilligung (UWG Sec.7), B2C-Telefonwerbung verboten; Gewerberegister-Privatdaten nur bei berechtigtem Interesse; mehrere Broker bauen Produkte gerade DSGVO-konform um -> 1-Zeilen-Flag, hier nicht vertieft.",
+    "tool_calls": [
+      {
+        "tool": "WebSearch",
+        "query": "Gewerbeanmeldungen Neugründungen Adressen Leadlisten kaufen Anbieter",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "Neugründer Adressen Gewerbeanmeldung Datensatz kaufen frisch Telefonnummer",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://address-publisher.de/neugruender-adressen.html",
+        "status": "error"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.leadletter.de/",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.address-base.de/Adressen-von-Neugruendungen:_:905.html",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://firmenadressenkaufen.de/",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "Gewerbeanmeldung öffentlich Auskunft Gewerbeamt Datenschutz IHK Adressservice Neugründungen",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://verwaltungsportal.hessen.de/en/leistung?leistung_id=L100001_9848759",
+        "status": "ok"
+      }
+    ],
+    "feasibility_notes": "Realistische Einschaetzung: Das ist KEIN unbekanntes/unterversorgtes Signal wie MaStR-PV, sondern ein REIFER, dicht besetzter Markt mit >5 spezialisierten Brokern und Preisen ab 0,06 EUR. Rohzugang zum Gewerberegister ist behoerdlich gesperrt/limitiert (keine freie Massen-API, Gruppenauskunft teuer und nicht werbe-orientiert), deshalb beziehen alle Anbieter aus Handelsregister+Web. Konsequenz fuer unser Modell: Eigenakquise der Rohdaten skaliert nicht; wir koennten Broker-Daten EINKAUFEN und unser Alleinstellungsmerkmal (Gebiets-Exklusivitaet + frische Anreicherung mit Ansprechpartner/Telefon/Mobil) draufsetzen, statt selbst zu schuerfen. ABER: ~6.000-10.000 Neugruendungen/Monat sind ein sehr starkes 'Heiss'-Signal (Gruender brauchen in Woche 1 Konto, Versicherung, Steuerberater, Software) -> hoher trigger_strength. Schwaeche: kaum exklusiv haltbar, da Datenbasis fuer alle gleich verfuegbar ist. Empfehlung: NICHT als neue Rohquelle priorisieren; eher als zukaufbare Lead-Klasse fuer die Kaeufertypen Steuerberater/Bank/Versicherung/Software pruefen, wo Anreicherung (verifizierte Telefonnummer + Branchenfilter + Exklusivitaet) den Mehrwert schafft. Konkret unklar: ob Ansprechpartner-Name standardmaessig dabei ist (meist nur Firmierung), und ob tagesaktuelle Feeds (LeadLetter) wirklich Einzeldaten verkaufen statt nur Briefversand."
+  },
+  {
+    "source_name": "Handelsregister / Unternehmensregister / Bundesanzeiger — Neueintragungen & Geschaeftsfuehrer-Aenderungen (inkl. North Data, handelsregister.ai, OffeneRegister.de)",
+    "category": "D2 Register",
+    "access_mode": "API",
+    "access_detail": "Drei Wege: (1) Amtlich kostenlos via unternehmensregister.de/handelsregister.de — Registerbekanntmachungen (inkl. Neueintragung vs. Veraenderung filterbar) frei durchsuchbar, real-time/taeglich, ABER KEINE offizielle API, ~60 Abrufe/Stunde-Limit, nur Einzelansicht -> systematische Ernte = Scraping (Grauzone). (2) Open Data OffeneRegister.de (OKFN+OpenCorporates): Bulk-Download JSON/SQLite gratis, CC-BY 4.0 inkl. kommerziell — ABER veralteter Einmal-Dump (~5,3 Mio. Firmen, Stand ~2019), NICHT frisch genug fuer Trigger. (3) Kommerzielle APIs mit taeglichem Update: North Data Data-API ab 500 EUR/Mon (M/L/XL/XXL bis 1.500), Quartals-Export 2.250-7.950 EUR/Quartal/Land; handelsregister.ai (komplettes HR als API); companyinfo.de/echobot/Dealfront als Alternativen. North Data Premium-UI ab 49 EUR/Mon.",
+    "freshness": "realtime",
+    "trigger_strength": 4,
+    "expansion_value": 4,
+    "competition": "Stark besetzt. Direkte Lead-Konkurrenz: neugeschaeft GmbH (Biz Engine, taegliche Firmenereignisse/Adressaenderungen, Lead-Flatrate), Dealfront/Echobot (nutzt North-Data-Exporte), databyte. Daten-Infrastruktur-Anbieter: North Data, handelsregister.ai, companyinfo.de, OffeneRegister.de. Neugruendungs-/GF-Wechsel-Trigger an sich = kein USP mehr, ABER exklusive+frische+regional-segmentierte Aufbereitung pro Kaeufer (statt Flatrate-DB) bleibt freier Spielraum.",
+    "has_contact_or_address": "teilweise",
+    "legal_flag": "Registerdaten amtlich oeffentlich, ABER systematisches Scraping/Bulk-Weiterverkauf der Personennamen (GF/Gesellschafter) ist DSGVO- + Nutzungsbedingungen-sensibel; Telefon-Anreicherung separat einzuholen.",
+    "feasibility_notes": "Trigger 'Neugruendung' ist breit und macht die Mechanik kaeuferunabhaengig (jeder, der Jungunternehmen will). Frische ist top via amtlichem Bekanntmachungs-Feed (real-time) oder North-Data-API (taeglich). Hauptarbeit: (a) Telefon/Ansprechpartner fehlen im Register -> separate Anreicherung noetig (Web/Verzeichnisse/Telefon); (b) amtlicher Weg ohne API -> Scraping mit 60/h-Drossel oder Lizenz-API kaufen (North Data 500+ EUR/Mon, handelsregister.ai). Open-Data-Dump ungeeignet (veraltet). Groesster Hebel hier ist die ANREICHERUNG (GF, Groesse, Bonitaet) der bestehenden Trigger-Leads — niedrigeres Wettbewerbsrisiko als der ueberlaufene Neugruendungs-Trigger.",
+    "key_fields": [
+      "Firmenname",
+      "Rechtsform",
+      "Sitz/Registergericht",
+      "Geschaeftsanschrift (Strasse)",
+      "Gegenstand des Unternehmens",
+      "Stammkapital",
+      "Geschaeftsfuehrer/vertretungsberechtigte Personen (Name)",
+      "Gesellschafter (Name, Geburtsdatum, Anschrift, Anteil)",
+      "Eintragungsdatum",
+      "Ereignistyp (Neueintragung / GF-Wechsel / Sitzverlegung / Insolvenz / Loeschung)",
+      "Finanzdaten via Bundesanzeiger (Umsatz, EK, Bilanz — bei North Data XL)"
+    ],
+    "best_urls": [
+      "https://www.unternehmensregister.de/de/suche/registerbekanntmachungen",
+      "https://www.handelsregister.de/",
+      "https://www.northdata.com/_data",
+      "https://handelsregister.ai/en",
+      "https://offeneregister.de/",
+      "https://neugeschaeft.de/"
+    ],
+    "unlocks": [
+      "Neuer Kaeuferkreis: breite B2B-Dienstleister, die Neugruendungen ansprechen (Banken/Firmenkonto, Steuerberater, Versicherungsmakler, Buchhaltungs-/SaaS-Tools, Bueroausstatter, Telekom/IT)",
+      "Trigger 'GF-/Vorstandswechsel' -> Kaeufer fuer Reorganisations-/Beratungs-/Finanzierungsangebote",
+      "Trigger 'Sitzverlegung' -> Umzugs-/Gewerbeimmobilien-/Handwerker-Leads",
+      "Trigger 'Kapitalerhoehung' -> Wachstums-Signal fuer Finanzierer/Leasing/Recruiting",
+      "Anreicherung der EIGENEN Bestands-Leads (z.B. PV-Betriebe) mit GF-Name, Rechtsform, Umsatz/Groesse, Bonitaet -> wertvollerer Lead",
+      "Insolvenz-/Loeschungs-Negativfilter zur Lead-Qualitaetssteigerung"
+    ],
+    "tool_calls": [
+      {
+        "tool": "WebSearch",
+        "query": "Handelsregister Neueintragungen Daten API kostenlos download Bundesanzeiger",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "North Data API Preise Neugruendungen Geschaeftsfuehrer Aenderungen B2B Leads",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.northdata.com/_data",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://neugeschaeft.de/",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "Handelsregister Bekanntmachungen Neueintragung GmbH Geschaeftsfuehrer Adresse Telefon enthalten Felder",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://offeneregister.de/",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.unternehmensregister.de/de/suche/registerbekanntmachungen",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "offeneregister.de letzter Stand veraltet daten aktualitaet handelsregister open data",
+        "status": "ok"
+      }
+    ],
+    "verification": {
+      "holds": "teilweise",
+      "notes": "Die Bewertung haelt im Kern, braucht aber eine wichtige Differenzierung bei access_mode und freshness.\n\n(a) ACCESS_MODE = 'API' -> KORREKTUR: gemischt, nicht nur API. Es existieren parallel mehrere Zugangswege mit unterschiedlichem Charakter: (1) Offizielles Portal handelsregister.de / unternehmensregister.de: seit 1.8.2022 KOSTENLOS, Registerbekanntmachungen oeffentlich durchsuchbar/abrufbar, aber KEINE offizielle Bulk-/API-Schnittstelle fuer Massenabzug (Scraping noetig). (2) North Data: echte 'Data API und Export' (help.northdata.com bestaetigt) -> API ja, kostenpflichtig. (3) handelsregister.ai: 'entire German commercial register as an API' (Seite selbst per WebFetch 403, aber Title/Beschreibung eindeutig). (4) OffeneRegister.de: OEFFENTLICHER GRATIS-BULK-DOWNLOAD (JSON ~250MB bz2, SQLite ~740MB, CC-BY 4.0, sogar BitTorrent) + SQL/API ueber OpenCorporates. Also: 'oeffentlich downloadbar' UND 'API' sind beide real -> access_mode praeziser 'public-download + API (mixed)'.\n\n(b) FRESHNESS = 'realtime' -> KORREKTUR/PRAEZISIERUNG: differenziert. Die OFFIZIELLE Quelle ist faktisch tagesaktuell: handelsregister.de zeigt neue Eintragungen taeglich, Bekanntmachung erfolgt mit erstmaligem Online-Abruf, Aenderungen/Neueintragungen oft am selben Tag online -> 'daily/same-day', nicht ganz 'realtime' im Sekundensinn, aber fuer Lead-Zwecke aequivalent. Kommerzielle Aggregatoren bestaetigen daily: neugeschaeft/Biz Engine = 'taeglicher Abgleich mit dem Handelsregister'; Dealfront/Echobot = Trigger Events 'in real time'. ABER: der GRATIS-Bulk von OffeneRegister.de ist NICHT frisch -> ein Einmal-Snapshot, Daten ueberwiegend Juni 2017 bis Januar 2019, ~5 Mio Firmen, kein erkennbares Update. Wer also den kostenlosen Weg waehlt, bekommt VERALTETE Daten; Frische gibt es nur ueber das offizielle Portal (taeglich, scraping) oder kostenpflichtige API/DB. Das ist ein zentraler Punkt fuer das Geschaeftsmodell: 'frisch' ist der Hauptkostentreiber/Differenzierer, nicht der Datenzugang an sich.\n\n(c) COMPETITION = 'Stark besetzt' -> BESTAETIGT, sogar staerker als behauptet. neugeschaeft GmbH/Biz Engine: Berlin, ~7 Mio Firmenadressen, taeglicher HR-Abgleich, trackt EXAKT die behaupteten Events (Neugruendungen, Insolvenzen, Loeschungen, Namens-/Rechtsform-Aenderungen, Ein-/Austritt von GF und Gesellschaftern, Umzuege, Kommunikationsdaten) + Lead-Scoring + Benachrichtigungen -> deckt sich praezise mit der Quellen-Beschreibung. Dealfront (Echobot+Leadfeeder Merger): 30 Mio europ. Firmen, 33 Trigger-Kategorien inkl. Exec-Changes/M&A, Datenquellen explizit 'trade registers / local registries', Trigger Events in Echtzeit. North Data, handelsregister.ai, companyinfo.de, OffeneRegister.de als Infrastruktur ebenfalls bestaetigt. databyte nicht eigens geprueft, aber Gesamtbild eindeutig.\n\nFAZIT zur Schlussthese der Quelle: Korrekt. Der Trigger 'Neugruendung/GF-Wechsel' an sich ist kein USP mehr (Flatrate-DBs decken ihn ab). Der freie Spielraum liegt genau dort, wo die etablierten Anbieter NICHT spielen: exklusiv (statt geteilte Flatrate-DB) + garantiert frisch (statt Snapshot/DB-Bestand) + regional segmentiert + pro Kaeufer kuratiert. expansion_value=4 erscheint plausibel bis leicht optimistisch -> das Rohdaten-Differenzierungspotenzial ist gering (alle haben die Daten), der Mehrwert steckt rein in Aufbereitung/Exklusivitaet/Anreicherung, nicht in einer neuen Datenquelle. Als 'neue Datenquelle, die das Angebot STARK erweitert' ist HR/Bundesanzeiger eher schwach (zu etabliert); als Anreicherungs-/Verifikations-Layer (Firmenstatus, GF-Name, Rechtsform) fuer bestehende Trigger sinnvoll. Eher expansion_value 3.\n\nDSGVO-Flag (1 Zeile): Registerdaten sind oeffentlich, GF-Namen personenbezogen -> Verarbeitung/Weitergabe braucht berechtigtes Interesse + ggf. Informationspflicht; nicht vertieft.",
+      "corrected_access_mode": "public-download + API (mixed): offizielles Portal handelsregister.de/unternehmensregister.de kostenlos seit 1.8.2022 (durchsuchbar, kein offizieller Bulk -> Scraping); North Data & handelsregister.ai = kommerzielle API/Export; OffeneRegister.de = gratis Bulk-Download (JSON/SQLite, CC-BY) + SQL-API via OpenCorporates",
+      "corrected_freshness": "differenziert: offizielle Quelle & kommerzielle Aggregatoren = daily/same-day (de-facto realtime fuer Lead-Zwecke); ABER gratis Bulk von OffeneRegister.de = veralteter Einmal-Snapshot (ueberw. 2017-2019). Frische ist hier der Kostentreiber/Differenzierer, nicht der Zugang.",
+      "competition_check": "Bestaetigt und eher staerker als behauptet. neugeschaeft/Biz Engine (taeglicher HR-Abgleich, ~7 Mio Firmen, trackt Neugruendung+GF-/Gesellschafterwechsel+Insolvenz+Umzug, Lead-Scoring+Alerts) deckt die Mechanik exakt ab. Dealfront/Echobot (30 Mio EU-Firmen, 33 Trigger inkl. Exec-Changes, Quelle 'trade registers', real-time Trigger Events). North Data (Data API+Export), handelsregister.ai (HR als API), OffeneRegister.de, companyinfo.de als Infrastruktur bestaetigt. Trigger an sich = kein USP; Exklusiv+frisch+regional kuratiert pro Kaeufer bleibt freier Spielraum (These der Quelle korrekt).",
+      "evidence_urls": [
+        "https://help.northdata.com/de/center/data-api-und-export",
+        "https://handelsregister.ai/en",
+        "https://offeneregister.de/",
+        "https://offeneregister.de/daten/",
+        "https://www.handelsregister.de/",
+        "https://www.unternehmensregister.de/de/suche/registerbekanntmachungen",
+        "https://neugeschaeft.de/",
+        "https://neugeschaeft.de/leads-generieren/",
+        "https://www.dealfront.com/",
+        "https://news.cision.com/san-francisco-oy/r/echobot-and-leadfeeder-become-dealfront---a-go-to-market-platform-to-give-companies-the-data--applic,c3746076"
+      ],
+      "tool_calls": [
+        {
+          "tool": "WebSearch",
+          "query": "North Data API Neueintragungen Handelsregister Geschäftsführer Wechsel Webhook Export",
+          "status": "ok - bestaetigt North Data Data-API+Export, handelsregister.ai als API, GF-/Aenderungs-Updates"
+        },
+        {
+          "tool": "WebSearch",
+          "query": "neugeschäft GmbH Biz Engine tägliche Firmenereignisse Leads Flatrate Neugründungen",
+          "status": "ok - bestaetigt taeglicher HR-Abgleich, ~7 Mio Firmen, trackt exakt die Trigger-Events"
+        },
+        {
+          "tool": "WebSearch",
+          "query": "OffeneRegister.de Datendownload Handelsregister kostenlos Open Data bulk",
+          "status": "ok - bestaetigt gratis Bulk, ABER Snapshot 2017-2019 (nicht frisch)"
+        },
+        {
+          "tool": "WebFetch",
+          "query": "offeneregister.de access mode & freshness",
+          "status": "ok - JSON/SQLite Bulk, CC-BY 4.0, kein Update-Timestamp -> Snapshot"
+        },
+        {
+          "tool": "WebSearch",
+          "query": "handelsregister.de Bekanntmachungen tagesaktuell Neueintragungen kostenlos",
+          "status": "ok - bestaetigt kostenlos seit 1.8.2022, taeglich/same-day neue Eintragungen"
+        },
+        {
+          "tool": "WebFetch",
+          "query": "handelsregister.ai realtime API freshness",
+          "status": "failed - HTTP 403; Title/Beschreibung aus WebSearch genutzt (HR als API)"
+        },
+        {
+          "tool": "WebSearch",
+          "query": "Dealfront Echobot North Data Trigger Events Neugründungen Sales Signals GF-Wechsel",
+          "status": "ok - bestaetigt Dealfront 30 Mio EU-Firmen, 33 Trigger inkl. Exec-Changes, Quelle trade registers"
+        }
+      ]
+    }
+  },
+  {
+    "source_name": "Insolvenzbekanntmachungen.de (amtliches Justizportal, jetzt neu.insolvenzbekanntmachungen.de)",
+    "category": "D2 Register",
+    "unlocks": [
+      "Restrukturierungs-/Sanierungsberater (Mandanten-Akquise frueh im Verfahren)",
+      "Inkasso/Forderungsmanagement (Glaeubiger melden Forderungen an)",
+      "Asset-/Wettbewerber-Uebernahme & Distressed-M&A (Anlagen/Maschinen/Kundenstamm aus Insolvenzmasse)",
+      "Insolvenzverwalter-Dienstleister (Verwertung, Auktionatoren, Gutachter)",
+      "Arbeitnehmer-/Outplacement & Personalvermittler (freiwerdende Fachkraefte)"
+    ],
+    "access_mode": "Scrape",
+    "access_detail": "Amtliches, kostenfreies Justizportal aller Bundeslaender. Keine offizielle Bulk-Download/Export-Funktion und keine offizielle API - nur HTML-Suchmaske. Entscheidend fuer Lead-Mechanik: Bei Unternehmens-Insolvenzen (juristische Personen / wirtschaftlich Selbststaendige) ist die Suche waehrend der gesamten Verfahrensdauer UNbeschraenkt moeglich; nur bei Verbraucher-Insolvenzen gilt die 2-Wochen-Frist, danach Pflichtfeld Gericht+Aktenzeichen/Name (datenschutz.rlp.de, anwalt.de). Praktisch wird die Quelle per Scraper abgegriffen: belegte offene Tools (GitHub leander-ms/insolvenzbekanntmachungen REST-Wrapper; NDelventhal/InsolvencyAnnouncementsGer auf PyPI; agapius/Insolvenzradar) und kommerzielle Scraper (Apify lexis-solutions German Insolvency Scraper). Achtung: Robustheit kann durch Portal-Relaunch (301 auf neu.insolvenzbekanntmachungen.de) und Captcha/Rate-Limits leiden. Destatis scraped die Seite woechentlich fuer amtliche Statistik (belegt machbar).",
+    "freshness": "realtime",
+    "key_fields": [
+      "Schuldnername / Firma",
+      "Anschrift (Strasse, Hausnr., PLZ, Ort) - gesetzlich Pflichtangabe",
+      "Geschaeftszweig/Branche",
+      "zustaendiges Insolvenzgericht",
+      "Aktenzeichen",
+      "Verfahrensart/Bekanntmachungstyp (Eroeffnung, Antrag, Abweisung mangels Masse, Aufhebung)",
+      "Datum der Bekanntmachung",
+      "Insolvenzverwalter (Name + Kanzlei/Kontakt)",
+      "bei juristischen Personen: Registernummer; teils Geburtsdatum bei natuerlichen Personen"
+    ],
+    "has_contact_or_address": "teilweise",
+    "trigger_strength": 5,
+    "expansion_value": 4,
+    "competition": "Stark besetzt. Kommerziell: Insolvenz-Radar (insolvenz-radar.de) bietet exakt tagesaktuelles Monitoring + REST-API + Webhook/Slack/E-Mail-Push inkl. Schuldneradresse, Geburtstag, Verwalterdaten, bei GmbH Finanzkennzahlen - Zielgruppen Banking/Inkasso/Beratung/E-Commerce. Weiter: Bundesanzeiger/Crefo-/Buergel-/Boniforce-Bonitaetsanbieter, handelsregister.ai (Insolvenz-Check-API), Apify-Scraper (lexis-solutions). Open Source: leander-ms, NDelventhal (PyPI), agapius/Insolvenzradar. Klassisches Insolvenz-Monitoring (Glaeubiger/Bonitaet) ist Commodity - Differenzierung nur ueber gebietsexklusive, branchenspezifisch gefilterte, mit Direkt-Ansprechpartner angereicherte FRISCH-Leads fuer spezielle Kaeufer (z.B. Distressed-M&A pro Branche/Region, Sanierer).",
+    "legal_flag": "Amtlich-oeffentliche Pflichtbekanntmachung, Abruf erlaubt; gewerbliche Weiterverwendung/Profilbildung personenbezogener Insolvenzdaten ist DSGVO-/datenschutz-sensibel (LDI NRW + datenschutz.rlp.de warnen ausdruecklich vor privaten Sammlungen) + Portal-Nutzungsbedingungen/Scrape-Schranken beachten - 1-Zeilen-Flag, nicht vertieft.",
+    "best_urls": [
+      "https://neu.insolvenzbekanntmachungen.de/",
+      "https://justiz.de/onlinedienste/insolvenzbekanntmachungen/index.php",
+      "https://insolvenz-radar.de/funktionen/",
+      "https://github.com/leander-ms/insolvenzbekanntmachungen",
+      "https://apify.com/lexis-solutions/german-insolvency-announcements-scraper/api",
+      "https://www.datenschutz.rlp.de/themen/veroeffentlichung-von-insolvenzdaten"
+    ],
+    "feasibility_notes": "Hohe Trigger-Hitze: Insolvenz = akuter, dringender Anlass mit klarem Zeitfenster fuer Sanierer/M&A/Inkasso. Daten faktisch frei scrapebar (Unternehmensverfahren ohne 2-Wochen-Limit), Adresse + Branche + Aktenzeichen + Verwalter direkt enthalten -> gute Roh-Anreicherungsbasis. ABER: Direkter Ansprechpartner/Telefon des Schuldners fehlt meist -> separater Enrichment-Schritt (Handelsregister/Telefon) noetig; der genannte Ansprechpartner ist eher der Insolvenzverwalter (relevant fuer Verwerter/Auktionatoren). Markt ist bereits von Insolvenz-Radar & Bonitaetsanbietern besetzt -> Mehrwert nur durch Nischen-Filter (Branche+Region+Verfahrenstyp), Gebietsexklusivitaet und Kaeufer, die NICHT Bonitaet/Glaeubiger sind (Distressed-M&A, Outplacement, Asset-Verwertung). Tech-Risiken: Captcha/Rate-Limit, Portal-Relaunch (URL-Wechsel beobachtet), keine offizielle API.",
+    "tool_calls": [
+      {
+        "tool": "WebSearch",
+        "query": "insolvenzbekanntmachungen.de Daten abrufen API Felder Schuldner Adresse",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "insolvenzbekanntmachungen.de scrapen Anbieter Insolvenzdaten Leads Datenbank",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.insolvenzbekanntmachungen.de",
+        "status": "error"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://neu.insolvenzbekanntmachungen.de/",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://insolvenz-radar.de/funktionen/",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "insolvenzbekanntmachungen.de freie Suche nur 2 Wochen Veroeffentlichung Aktenzeichen Pflicht Detailsuche Beschraenkung",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://justiz.de/onlinedienste/insolvenzbekanntmachungen/index.php",
+        "status": "ok"
+      }
+    ],
+    "verification": {
+      "holds": "teilweise",
+      "notes": "Die Bewertung haelt im Kern stand; eine Praezisierung beim access_mode ist noetig.\n\n(a) ACCESS: Bestaetigt als amtliches Justizportal (neu.insolvenzbekanntmachungen.de), Gerichte veroeffentlichen nach Para 9 InsO. ABER kein freier Bulk-Download: oeffentlich nur formularbasierte Suche ('Bekanntmachungen suchen'). Praktisch erfolgt Massenzugriff per Scrape (Apify lexis-solutions; OSS leander-ms, agapius/Insolvenzradar). NEU/zu ergaenzen: es existiert eine OFFIZIELLE/halb-offizielle API (InsOConnect via insolvenz-portal.de) mit Token/Registrierung, sowie kommerzielle REST-APIs (Insolvenz-Radar, Insolvenz-Kontor). access_mode='Scrape' ist daher richtig fuer den oeffentlichen Zugang, unterschlaegt aber den gated API-Pfad -> Korrektur zu 'Scrape (oeffentliche Suche) / API (InsOConnect + kommerziell, gated)'. Hinweis: insolvenz-portal.de Sandbox lieferte HTTP 403 -> Anti-Bot/Gating-Indiz.\n\n(b) FRESHNESS: Bestaetigt. Insolvenz-Radar erkennt neue Veroeffentlichungen 'sofort', taeglich fuer ganz DE. Real ist 'tagesaktuell/near-realtime', getaktet durch Gerichts-Publikationsrhythmus -> 'realtime' minimal optimistisch, im Wesentlichen korrekt -> 'near-realtime (tagesaktuell)'.\n\n(c) WETTBEWERB: Stark bestaetigt, eher unterschaetzt als uebertrieben. Insolvenz-Radar bietet EXAKT das beschriebene Paket: REST-API + Webhook/Slack/E-Mail-Push, Schuldneradresse, Geburtstag (Privatinsolvenz), volle Verwalterdaten (Name/Adresse/Tel/Mail/Web), bei GmbH Finanzkennzahlen (Umsatz, Mitarbeiterzahl, Gewinn/Verlust, Bilanzsumme). Zielgruppen exakt wie behauptet (Banking/Inkasso/Beratung/Versicherung/Handel/Immobilien). Weitere Anbieter bestaetigt: Insolvenz-Kontor (RESTful API), InsOConnect (Portal-API), handelsregister.ai (Insolvenz-Check), boniforce. Commodity-Einschaetzung + Differenzierung nur ueber gebietsexklusive, branchengefilterte, ansprechpartner-angereicherte FRISCH-Leads fuer Nischenkaeufer (Distressed-M&A, Sanierer) -> haelt voll.\n\nFazit zu expansion_value=4: Plausibel, aber NICHT wegen 'neuer Trigger' (Insolvenz-Monitoring ist gesaettigte Commodity), sondern allein wegen der Veredelungs-/Exklusivitaets-These. Reiner Roh-Insolvenz-Feed waere expansion_value ~2. Empfehlung: expansion_value 3 (nicht 4), da Differenzierung anspruchsvoll und Markt dicht.",
+      "corrected_access_mode": "Scrape (oeffentliche Formular-Suche, kein Bulk-Download) PLUS gated API-Pfad (InsOConnect/insolvenz-portal.de mit Token + kommerzielle REST-APIs Insolvenz-Radar/Insolvenz-Kontor)",
+      "corrected_freshness": "near-realtime (tagesaktuell, getaktet durch Gerichts-Veroeffentlichung; nicht echtes Streaming-realtime)",
+      "competition_check": "Sehr stark besetzt - bestaetigt und eher unterschaetzt. Insolvenz-Radar (insolvenz-radar.de) deckt das gesamte beschriebene Feature-Set ab (REST-API, Webhook/Slack/Mail, Schuldneradresse, Geburtstag, Verwalterdaten, GmbH-Finanzkennzahlen) fuer exakt dieselben Zielgruppen. Zusaetzlich: Insolvenz-Kontor (REST-API), InsOConnect (offizielle Portal-API), handelsregister.ai, boniforce, plus OSS (leander-ms, agapius). Klassisches Insolvenz-Monitoring ist Commodity; Differenzierung nur ueber gebietsexklusive, branchengefilterte, kontakt-angereicherte Frisch-Leads fuer Nischenkaeufer (Distressed-M&A pro Branche/Region, Sanierer).",
+      "evidence_urls": [
+        "https://neu.insolvenzbekanntmachungen.de/",
+        "https://insolvenz-radar.de/funktionen/",
+        "https://insolvenz-radar.de/api/",
+        "https://insolvenz-radar.de/branchen/versicherungen/",
+        "https://insolvenzkontor.de/",
+        "https://sandbox-insoconnect.insolvenz-portal.de/",
+        "https://apify.com/lexis-solutions/german-insolvency-announcements-scraper/api",
+        "https://github.com/leander-ms/insolvenzbekanntmachungen",
+        "https://github.com/agapius/Insolvenzradar",
+        "https://handelsregister.ai/de/glossary/insolvenzbekanntmachung",
+        "https://www.boniforce.de/firmenauskunft-api/"
+      ],
+      "tool_calls": [
+        {
+          "tool": "WebSearch",
+          "query": "insolvenzbekanntmachungen.de Datenabruf API Download Zugang neu.insolvenzbekanntmachungen.de",
+          "status": "ok"
+        },
+        {
+          "tool": "WebSearch",
+          "query": "insolvenz-radar.de Insolvenz Monitoring API Webhook tagesaktuell",
+          "status": "ok"
+        },
+        {
+          "tool": "WebFetch",
+          "query": "https://insolvenz-radar.de/funktionen/ - Feature-Set / API / Push / Datenfelder / Zielgruppen",
+          "status": "ok"
+        },
+        {
+          "tool": "WebFetch",
+          "query": "https://neu.insolvenzbekanntmachungen.de/ - amtlicher Zugang / Suche / API / Download",
+          "status": "ok"
+        },
+        {
+          "tool": "WebFetch",
+          "query": "https://sandbox-insoconnect.insolvenz-portal.de/ - offizielle API / Anti-Scraping",
+          "status": "403_blocked (Anti-Bot-Indiz)"
+        }
+      ]
+    }
+  },
+  {
+    "source_name": "BAFA / KfW Förderlisten (Wärmepumpe, Sanierung, Ladeinfrastruktur) + EU-Beihilfentransparenzdatenbank (TAM)",
+    "category": "D5 Foerder",
+    "unlocks": [
+      "KEIN belastbarer neuer Trigger fuer das Lead-Modell - die als 'Foerderlisten' bekannten BAFA-Listen sind PRODUKT-/Geraetelisten (foerderfaehige Waermepumpen-Modelle), KEINE Empfaengerlisten",
+      "Theoretischer Rand-Unlock: ueber die EU-Beihilfentransparenzdatenbank/TAM sind GROSSE Gewerbe-Foerderfaelle ab ca. 100.000 EUR (z.B. BAFA EEW Energieeffizienz-in-der-Wirtschaft) mit Firmenname+Region+Betrag sichtbar -> potenziell Energieberater/Contracting, aber ohne Kontakt/Telefon und mit grossem Zeitverzug"
+    ],
+    "access_mode": "offen-Download",
+    "access_detail": "Differenziert: (1) BAFA 'Liste der foerderfaehigen Waermepumpenanlagen' = oeffentlich als PDF/Liste downloadbar (bafa.de, Waermeerzeuger-Portal WEP), aber das sind Geraete-/Herstellermodelle, NICHT Foerderempfaenger - als Trigger nutzlos. (2) Empfaenger von BAFA/KfW-BEG-Heizungs-/Sanierungszuschuessen (Privathaushalte) werden NIRGENDS oeffentlich gelistet (Verbraucher, unter Schwellenwert, Datenschutz). (3) EINZIGE echte Empfaenger-Quelle: EU-Beihilfentransparenzdatenbank/Transparency Award Module unter webgate.ec.europa.eu/competition/transparency/public - oeffentlich durchsuchbar, Filter nach Region (NUTS DE) - aber Veroeffentlichung erst ab Einzelbeihilfe >100.000 EUR (manche Rechtsgrundlagen niedriger) und erst innerhalb 6 Monaten nach Bewilligung. Kein offizieller Bulk-Export/API auf der Public-Search-Oberflaeche erkennbar (nur Scrape). foerderdatenbank.de listet nur Programme, keine Empfaenger.",
+    "freshness": "unklar",
+    "key_fields": [
+      "(EU-TAM) Beihilfeempfaenger=Firmenname",
+      "Betrag/Foerderhoehe",
+      "Ort/Region (NUTS, KEINE Strasse)",
+      "Wirtschaftszweig (NACE)",
+      "Beihilfeinstrument",
+      "Ziel/Programm",
+      "Bewilligungsdatum (mit bis zu 6 Monaten Verzug)"
+    ],
+    "has_contact_or_address": "nein",
+    "trigger_strength": 2,
+    "expansion_value": 2,
+    "competition": "Kein bekannter Lead-Anbieter monetarisiert BAFA/KfW-Empfaenger als Frisch-Leads (weil es schlicht keine taugliche Empfaengerliste gibt). Die EU-Beihilfentransparenzdatenbank ist fuer jeden frei durchsuchbar -> kein Exklusivitaets-Moat, jeder Wettbewerber/Berater kann reingucken. SHK-/Energieberater-Leads werden heute primaer ueber Vergleichsportale (z.B. Aroundhome, DAA/heizungsfinder, Energie-Fachberater-Netz) und Hersteller-Foerderlotsen generiert - das ist die reale Konkurrenz, nicht Foerderlisten.",
+    "best_urls": [
+      "https://www.bafa.de/SharedDocs/Downloads/DE/Energie/beg_waermepumpen_anlagenliste.html",
+      "https://www.bafa.de/DE/Energie/Effiziente_Gebaeude/Waermeerzeuger_Portal/waermeerzeuger_portal.html",
+      "https://webgate.ec.europa.eu/competition/transparency/public?lang=de",
+      "https://www.bafa.de/DE/Energie/Energieeffizienz/Energieeffizienz_und_Prozesswaerme/energieeffizienz_und_prozesswaerme_node.html",
+      "https://competition-policy.ec.europa.eu/state-aid/aid-beneficiaries_en"
+    ],
+    "legal_flag": "EU-Transparenzdaten sind amtlich/oeffentlich (Firmen, keine natuerlichen Personen) - Nutzung als B2B-Lead grundsaetzlich vertretbar; private BAFA/KfW-Empfaenger sind NICHT verfuegbar und ihre Beschaffung waere ohnehin DSGVO-kritisch (1-Zeilen-Flag, nicht vertieft).",
+    "feasibility_notes": "Kernbefund: Die populaere Annahme 'BAFA-Foerderliste = Firmenliste mit Adressen' ist FALSCH. Was BAFA oeffentlich macht, sind (a) foerderfaehige GERAETE-Modelle (Waermepumpen-Anlagenliste, WEP) und (b) Programm-Infos - beides KEIN Trigger-Event mit Ansprechpartner. Empfaenger von Privat-BEG-Zuschuessen (das waere der heisse 'gerade Waermepumpe foerdern lassen'-Lead) werden bewusst nicht veroeffentlicht. Die einzige verwertbare Empfaenger-Quelle ist die EU-Beihilfentransparenzdatenbank/TAM - aber: nur Gewerbe ab >100.000 EUR, kein Kontakt/Telefon/Strasse (nur NUTS-Region + NACE), 6 Monate Verzug => nicht 'frisch', nicht 'exklusiv' (jeder kann suchen), nur grobe Firmenebene. Damit fuer das Frisch-Exklusiv-Kontakt-Modell ungeeignet. Realistischer Nutzen hoechstens als ANREICHERUNGS-Signal (B2B): 'Firma X hat Energieeffizienz-Foerderung >100k bekommen' -> Hinweis fuer Energieberater/Contracting/Finanzierung, aber Adresse+Telefon muessten ueberall separat (Handelsregister/Web) ergaenzt werden. Empfehlung: NICHT als eigenstaendigen neuen Trigger einplanen; allenfalls als optionales Anreicherungs-/Scoring-Feld fuer den B2B-Industrie-Zweig.",
+    "tool_calls": [
+      {
+        "tool": "WebSearch",
+        "query": "BAFA Förderung Empfängerliste Transparenz Wärmepumpe öffentlich Download",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "KfW BEG Förderdaten Empfänger Liste öffentlich Sanierung Heizung",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "Subventionstransparenz Beihilfe Empfänger Deutschland Datenbank öffentlich Förderung Unternehmen Liste",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "BAFA KfW Förderbescheid Empfänger Adresse öffentlich einsehbar Bundesförderung Liste Wärmepumpe Installateur",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://webgate.ec.europa.eu/competition/transparency/public?lang=de",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "Beihilfentransparenz Schwellenwert 100000 Euro Empfänger veröffentlichen Deutschland BAFA KfW Unternehmen",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "BAFA EEW Energieeffizienz Wirtschaft Förderung Unternehmen Empfänger Transparenz Beihilfe veröffentlicht Liste",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.kfw.de/PDF/.../6000000065_M_Beihilfen.pdf",
+        "status": "error"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "EU Transparency Award Module TAM state aid 100000 threshold individual aid publication beneficiary export download",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.bafa.de/SharedDocs/Downloads/DE/Energie/beg_waermepumpen_anlagenliste.html",
+        "status": "error"
+      }
+    ]
+  },
+  {
+    "source_name": "Firmen-Anreicherung: North Data (primär) + Creditreform + D&B + Unternehmensregister/OffeneRegister",
+    "category": "D6 Anreicherung",
+    "unlocks": [
+      "Anreicherung ALLER bestehenden MaStR-PV-Leads mit Geschäftsführer-Name + Firmengröße + Bonität -> höherer Preis pro Lead und Qualifizierung",
+      "Bonitäts-/Größen-Filter qualifiziert Battery-Storage-Prospects: nur Betriebe vorselektieren, die die hohe Speicher-Investition stemmen können (CAPEX-fähig) -> deutlich höhere Abschlussquote beim Käufer -> Premium-Lead",
+      "Geschäftsführer-Name als Brücke: ermöglicht nachgelagerte Telefon-/Mail-Anreicherung (Käufer will Decision-Maker, nicht nur Firmenadresse)",
+      "Neuer Käufer-Typ möglich: Factoring/Leasing-/Finanzierungsanbieter für PV+Speicher, die bonitätsstarke Investoren-Betriebe suchen"
+    ],
+    "access_mode": "API",
+    "access_detail": "North Data Data API: monatl. Grundgebühr €500–€1.500 (zzgl. MwSt), 5.000 Requests inkl., weitere Requests €0,05–€0,10; Data+Widget-API ab €500/Monat (1.000 Req). Quartals-Datenexport €2.250–€7.950 pro Land/Quartal, 12 Monate Mindestlaufzeit. Creditreform/D&B: Preis nur auf Anfrage (Branchenüblich ~1–5 € pro Bonitätsabfrage, Abo ab ~50–200 €/Monat lt. Aggregator-Schätzung). Unternehmensregister.de: gebührenfrei aber keine API/kein Bulk-Download (nur Einzelabruf/Scraping). OffeneRegister/OpenCorporates: kostenlose Daten/API, aber Datenstand veraltet und ohne Bonität/Finanzdaten.",
+    "freshness": "North Data: täglich (Neueintragungen aus Handelsregister/Bundesanzeiger tagesaktuell synchronisierbar). Creditreform/D&B: laufend gepflegt, Bonität monitoring-fähig. OffeneRegister: statisch/veraltet (Community-Stand).",
+    "key_fields": [
+      "Firmenname + Rechtsform + Registernummer (HRB)",
+      "gesetzliche Vertreter / Geschäftsführer (North Data ab Paket L; D&B Management 1.-3. Ebene; Creditreform)",
+      "Registrierte Firmenadresse (genau)",
+      "Finanzdaten/Umsatz (North Data XL; D&B; Creditreform)",
+      "Mitarbeiterzahl/Firmengröße-Indikator (D&B Größenindikatoren; Creditreform Company-Size; North Data Segmentcodes)",
+      "Bonitäts-/Risiko-Score + Zahlungsausfallrisiko + Warnsignale (Creditreform, D&B, North Data Risk)",
+      "Insolvenzen + M&A + Gesellschafter (North Data XXL)",
+      "DUNS-Nummer (D&B, für Anreicherung/Matching)"
+    ],
+    "has_contact_or_address": "teilweise",
+    "trigger_strength": 2,
+    "expansion_value": 4,
+    "competition": "Ja, etablierter Markt: North Data, Creditreform, D&B, CRIF, Echobot/Dealfront, Vertical-Bots wie handelsregister.ai, Aggregatoren wie Boniforce/Boniforce-API. Reine Anreicherung ist kein USP -> Differenzierung über Verkettung MaStR-Trigger + Bonitäts-Qualifizierung + Exklusiv/Frisch. Kein direkter Wettbewerber kombiniert MaStR-PV-Trigger mit Bonitäts-Filter und exklusivem Gebietsverkauf erkennbar.",
+    "best_urls": [
+      "https://www.northdata.com/_data",
+      "https://northdata.github.io/doc/api/",
+      "https://www.creditreform.de/creditreform-api",
+      "https://developer.dnb.com/",
+      "https://offeneregister.de/",
+      "https://www.unternehmensregister.de/de/so-gehts/registerinformationen"
+    ],
+    "legal_flag": "Register-/Bonitätsdaten sind grundsätzlich nutzbar, aber DSGVO/UWG beachten bei Personendaten (Geschäftsführer) + Telefon-Akquise (B2B-Kaltakquise §7 UWG); Creditreform/D&B-Lizenzbedingungen schränken Weiterverkauf/Storage ein -> Vertrag prüfen.",
+    "feasibility_notes": "Kein neuer Trigger (daher trigger_strength niedrig), sondern reine Veredelung der bestehenden MaStR-Pipeline -> deshalb hoher expansion_value. Empfohlener Stack: North Data API (täglich, beste Frische + günstige Per-Request-Kosten + Geschäftsführer ab Paket L + Finanz-/Größen-Indikatoren) als Basis-Layer; Bonität von Creditreform/D&B nur on-demand für vor-qualifizierte heisse Leads (Kosten/Lead steuern). Kritische Lücke: KEINE der Quellen liefert Telefon/Direkt-Ansprechpartner -> nachgelagerte Phone-Enrichment-Quelle separat nötig (eigene Folge-Recherche). Größter Hebel: Bonitäts-/CAPEX-Filter macht aus generischem MaStR-Lead einen 'investitionsfähigen' Premium-Lead für Speicher-Anbieter und öffnet Finanzierungs-/Leasing-Käufer.",
+    "tool_calls": [
+      {
+        "tool": "websearch",
+        "query": "North Data API Geschäftsführer Mitarbeiterzahl Preis Unternehmensdaten",
+        "status": "ok"
+      },
+      {
+        "tool": "websearch",
+        "query": "Creditreform API Bonität Firmendaten Schnittstelle Preis Lead Anreicherung",
+        "status": "ok"
+      },
+      {
+        "tool": "webfetch",
+        "query": "https://www.northdata.com/_data",
+        "status": "ok"
+      },
+      {
+        "tool": "websearch",
+        "query": "Unternehmensregister.de Datensatz Download offene Daten Handelsregister Bulk OpenData kostenlos",
+        "status": "ok"
+      },
+      {
+        "tool": "webfetch",
+        "query": "https://www.boniforce.de/north-data-api/",
+        "status": "ok"
+      },
+      {
+        "tool": "websearch",
+        "query": "Dun Bradstreet D&B DUNS Firmendaten API Deutschland Preis Mitarbeiterzahl Telefon Anreicherung",
+        "status": "ok"
+      },
+      {
+        "tool": "webfetch",
+        "query": "https://help.northdata.com/de/center/data-service",
+        "status": "ok"
+      },
+      {
+        "tool": "webfetch",
+        "query": "https://www.boniforce.de/firmendaten-api/",
+        "status": "ok"
+      }
+    ],
+    "verification": {
+      "holds": "teilweise",
+      "notes": "Bewertung haelt nur teilweise. KORREKTUREN:\n\n(b) FRESHNESS-Korrektur (wichtigster Fund). Die Behauptung \"North Data: taeglich (Neueintragungen tagesaktuell synchronisierbar)\" ist ueberzeichnet. North Data erklaert in seinem Hilfe-Center explizit, dass Handelsregister-Informationen seit August 2022 NUR NOCH MONATLICH aktualisiert werden - Grund: Deutschland stellte im Aug 2022 die taeglichen Handelsregister-Bekanntmachungen ein, Publikation laeuft jetzt ueber den Bundesanzeiger ohne tagesaktuelle Plattform (help.northdata.com). Die Data-API hat zwar einen \"daily synchronization\"-Mechanismus, dieser ist aber begrenzt: er enthaelt neue HR-/Insolvenz-Meldungen und Jahresabschluesse, aber KONTAKTDATEN (von Partner Echobot) werden nur QUARTALSWEISE aktualisiert, ebenso Strukturverbesserungen. North Data empfiehlt selbst, die Datenbank primaer ueber Quartals-Exporte zu pflegen. Realistische Frische also: HR-Kerndaten ~monatlich/laufend, Anreicherung/Kontakte ~quartalsweise, NICHT \"tagesaktuell\". Fuer das Lead-Geschaeft relevant: die wertvolle Anreicherung (Telefon/Kontakt) ist die langsamste Schicht.\n\nOffeneRegister-Frische-Behauptung BESTAETIGT (sogar schlimmer als \"Community-Stand\"): OpenSanctions gibt den OffeneRegister/OpenCorporates-Dump als \"current until 2019-02-01\", \"frequency: not automated\" an - Daten stammen aus 2018/2019, werden nicht automatisiert aktualisiert. Fuer ein Frisch-Lead-Geschaeft praktisch wertlos als Trigger, nur als historische Stammdaten-Quelle brauchbar.\n\n(a) ACCESS-MODE: Behauptung 'API' haelt fuer North Data (offizielle Data-API mit Quartals-Export + Daily-Sync) und D&B/Creditreform (kommerzielle APIs). OffeneRegister ist KEINE laufende API im klassischen Sinn, sondern ein statischer Bulk-Download/Dump (+ OpenCorporates-Schnittstelle auf altem Stand). Korrektur: access_mode gemischt - 'API (North Data/Creditreform/D&B) + statischer Bulk-Download (OffeneRegister)'. North Data ist NICHT frei/oeffentlich downloadbar, sondern kostenpflichtige API/Exporte; nur OffeneRegister ist gratis (aber veraltet).\n\n(c) COMPETITION: Behauptung weitgehend bestaetigt. Etablierter Anreicherungsmarkt (North Data, Creditreform, D&B, CRIF, Echobot/Dealfront, handelsregister.ai als Vertical-API) ist real - reine Anreicherung ist kein USP. Kein Treffer fuer einen Anbieter, der genau MaStR-PV-Trigger + Bonitaets-Filter + exklusiven Gebietsverkauf frischer Leads kombiniert; die MaStR-Suchen liefern nur Registrierungs-Ratgeber, keine kommerziellen Trigger-Lead-Anbieter. Die behauptete Differenzierung (Verkettung) ist damit plausibel, aber NICHT positiv beweisbar - \"kein erkennbarer Wettbewerber\" bleibt eine Negativ-Aussage (Abwesenheit von Evidenz). DSGVO-Flag (1 Zeile): MaStR veroeffentlicht laut Bundesnetzagentur keine personenbezogenen/vertraulichen Daten; Anreicherung mit Ansprechpartner/Telefon zu kommerziellem Lead-Verkauf ist DSGVO-/UWG-sensibel (separate Pruefung noetig, hier nicht vertieft).\n\nexpansion_value=4 ist tendenziell etwas hoch angesetzt: Anreicherung ist Commodity, der Wert liegt in der Verkettung, nicht in der Quelle selbst. 3 waere realistischer. Kein Showstopper, aber die Frische-Uebertreibung sollte korrigiert werden, sonst wird \"frisch\" gegenueber Kaeufern oversold.",
+      "corrected_access_mode": "Gemischt: API (kostenpflichtig) fuer North Data (offizielle Data-API: Quartals-Export + begrenzter Daily-Sync), Creditreform & D&B (kommerzielle Bonitaets-APIs, monitoring-faehig). OffeneRegister = KEINE laufende API, sondern statischer Gratis-Bulk-Download/Dump (plus OpenCorporates-Schnittstelle, beide auf altem Stand). Nicht \"frei oeffentlich downloadbar\" gilt fuer North Data - das ist kostenpflichtig.",
+      "corrected_freshness": "North Data: NICHT tagesaktuell. HR-Kerndaten seit Aug 2022 nur monatlich (Deutschland stellte taegliche HR-Bekanntmachungen ein). Data-API hat Daily-Sync nur fuer neue HR-/Insolvenz-Meldungen & Jahresabschluesse; Kontakt-/Anreicherungsdaten (Echobot) nur QUARTALSWEISE - North Data empfiehlt selbst Quartals-Exporte als Primaerpflege. Creditreform/D&B: laufend gepflegt, Bonitaets-Monitoring real. OffeneRegister: stark veraltet, Datenstand 2019-02-01, \"not automated\" - faktisch ein statischer Altbestand, fuer Frisch-Leads wertlos.",
+      "competition_check": "Bestaetigt: etablierter Anreicherungsmarkt (North Data, Creditreform, D&B, CRIF, Echobot/Dealfront, handelsregister.ai). Reine Anreicherung = Commodity/kein USP. KEIN Anbieter gefunden, der MaStR-PV-Trigger + Bonitaets-Filter + exklusiven Gebietsverkauf frischer Leads kombiniert (MaStR-Suchen liefern nur Registrierungs-Ratgeber). Differenzierung ueber Verkettung plausibel, aber nur als Abwesenheit-von-Evidenz belegbar, nicht positiv bewiesen.",
+      "evidence_urls": [
+        "https://help.northdata.com/de/center/warum-aktualisiert-north-data-handelsregisterinformationen-jetzt-monatlich",
+        "https://help.northdata.com/en/center/suppose-a-company-database-is-synchronized-daily-via-the-data-api.-why-is-it-recommended-to-continue-using-quarterly-exports",
+        "https://www.opensanctions.org/datasets/de_offeneregister/",
+        "https://offeneregister.de/",
+        "https://handelsregister.ai/en",
+        "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Monitoringberichte/Marktstammdatenregister/start.html"
+      ],
+      "tool_calls": [
+        {
+          "tool": "WebSearch",
+          "query": "North Data API Handelsregister Bundesanzeiger taeglich aktualisiert Zugang",
+          "status": "ok - North Data aktualisiert seit Aug 2022 monatlich, nicht taeglich"
+        },
+        {
+          "tool": "WebSearch",
+          "query": "OffeneRegister.de Datenstand Handelsregister Download aktuell veraltet",
+          "status": "ok - Hinweis auf Datenstand 2018/2019"
+        },
+        {
+          "tool": "WebFetch",
+          "query": "help.northdata.com monatliche HR-Aktualisierung seit Aug 2022",
+          "status": "ok - monatlich bestaetigt, Grund: Einstellung taeglicher HR-Bekanntmachungen"
+        },
+        {
+          "tool": "WebFetch",
+          "query": "opensanctions.org de_offeneregister Datenstand/Frequenz",
+          "status": "ok - current until 2019-02-01, frequency not automated"
+        },
+        {
+          "tool": "WebSearch",
+          "query": "MaStR PV Leads Bonitaet Vertrieb Anbieter exklusiv",
+          "status": "ok - kein kommerzieller Trigger-Lead-Anbieter gefunden, nur Registrierungs-Ratgeber"
+        },
+        {
+          "tool": "WebFetch",
+          "query": "North Data Data API daily sync vs quarterly exports Umfang",
+          "status": "ok - Daily-Sync begrenzt, Kontaktdaten nur quartalsweise (Echobot)"
+        },
+        {
+          "tool": "WebSearch",
+          "query": "Solaranlagen Betreiber Leads kaufen MaStR Batteriespeicher Adressdaten",
+          "status": "ok - kein direkter Wettbewerber; DSGVO-Hinweis: MaStR ohne personenbezogene Daten"
+        }
+      ]
+    }
+  },
+  {
+    "source_name": "Kontakt-/Entscheider-Anreicherung-Stack: LinkedIn/Xing + Google Places/OSM + Branchenbuecher (wlw, 11880) + kommerzielle Enrichment-Provider",
+    "category": "D6 Anreicherung",
+    "unlocks": [
+      "Anreicherung ALLER bestehenden Leads (egal welcher Trigger) mit Ansprechpartner + Telefon -> hoeherer Lead-Preis statt neuem Kaeufertyp",
+      "Premium-Lead-Tier: 'verifizierter Entscheider + Direktdurchwahl/Mobil' als Upsell ueber den bestehenden MaStR-PV-Lead",
+      "Geringere Reklamationsquote/Rueckläufer beim Kaeufer (Lead ist sofort anrufbar) -> staerkere Kaeuferbindung & Exklusivpreis-Argument"
+    ],
+    "access_mode": "API + Scrape + kostenpflichtig (gemischt je Layer)",
+    "access_detail": "Kein einzelner oeffentlicher Download. Realistischer Stack hat 3 Layer mit unterschiedlichem Zugang: (1) FIRMENGRUNDDATEN+HAUPTTELEFON: Google Places API offiziell/legal per API - Place Details 'Contact Data' SKU (Telefon, Website, Oeffnungszeiten) = ca. $3/1000 Calls (0-100k), $2,40/1000 (100k-500k); Adresse liegt in 'Basic Data' ohne Aufpreis; Plaene Starter $100/Mo (~50k Calls), Essentials $275/Mo, Pro $1.200/Mo. Liefert ABER nur Firmen-Zentrale-Nummer, KEINEN Entscheidernamen/Durchwahl. (2) BRANCHENBUCH: wlw.de ~625k Betriebe DE/AT/CH, pro Produktkategorie hinterlegbarer Ansprechpartner (Name, Position, Tel, Mail wenn vorhanden) - keine offizielle Public-API, nur Scrape (z.B. Apify-Actor ~$3/1000 Ergebnisse, gegen ToS). 11880.com 4,4-4,7 Mio Eintraege, lizenziertes TK-Verzeichnis seit 1997, Adresse+Telefon, fast taegliche Updates, keine Public-API, nur Scrape. (3) ENTSCHEIDER-NAME: LinkedIn/Xing liefern Rolle/Name, aber Scraping ist per Nutzervereinbarung explizit verboten (Account-Restriktion). Alternativ Geschaeftsfuehrer aus Handelsregister via North Data API (legal, nur GmbH/eingetragene Firmen, kein Telefon). Komplett-Loesung: kommerzielle Enrichment-Provider (Dealfront/Echobot DACH, Cognism 'Diamond Data' verifizierte Mobilnummern, Apollo, Schober DataUniverse, Byteplant/addressware/interfon) liefern Ansprechpartner+Telefon gebuendelt, Kreditmodell (Cognism ~10-12k Credits/User/Jahr; Byteplant Pakete 5k-5Mio Kontingent/Monat).",
+    "freshness": "monatlich (Google Places & Branchenbuecher fast taeglich aktualisiert; kommerzielle Provider monatlich; Handelsregister bei Notar-Eintrag)",
+    "key_fields": [
+      "Firmenname",
+      "Adresse (genau, validierbar)",
+      "Firmen-Hauptrufnummer / Festnetz",
+      "Website",
+      "Oeffnungszeiten (Places)",
+      "Ansprechpartner-Name + Position (wlw/LinkedIn/Xing/Provider)",
+      "E-Mail (teilweise)",
+      "Mobil/Direktdurchwahl (nur kommerzielle Provider wie Cognism)",
+      "Geschaeftsfuehrer (North Data/Handelsregister, ohne Telefon)",
+      "GPS-Koordinaten (Places/wlw)"
+    ],
+    "has_contact_or_address": "teilweise",
+    "trigger_strength": 1,
+    "expansion_value": 4,
+    "competition": "Stark besetzt: Dealfront/Echobot (DACH-Marktfuehrer), Cognism (verifizierte DACH-Mobilnummern), Apollo.io, Schober DataUniverse, Byteplant/addressware, interfon, North Data (Handelsregister-API), plus DIY-Scrape-Tools (Apify wlw-Actor, wlw Chrome-Scraper). Anreicherung als solche ist Commodity - Differenzierung kommt aus der Kopplung an den frischen Trigger.",
+    "best_urls": [
+      "https://developers.google.com/maps/documentation/places/web-service/usage-and-billing",
+      "https://www.safegraph.com/guides/google-places-api-pricing/",
+      "https://apify.com/santamaria-automations/wlw-de-scraper/api",
+      "https://www.11880.com/",
+      "https://www.northdata.com/",
+      "https://www.cognism.com/blog/dealfront-alternatives",
+      "https://www.echobot.de/sales-blog/b2b-data/handelsregister-schnittstelle-firmendaten-api/",
+      "https://www.linkedin.com/help/linkedin/answer/a1341387/verbotene-software-und-erweiterungen?lang=de-DE"
+    ],
+    "legal_flag": "DSGVO-Flag: Telefon-Anruf-Akquise an Gewerbe nur bei mutmasslichem Interesse (UWG §7), Personendaten von Entscheidern brauchen berechtigtes Interesse + Auskunft/Widerspruch; LinkedIn/Xing-Scraping ist ToS-Verstoss (Account-Risiko); Branchenbuch-Scrape (wlw/11880) gegen deren ToS - rechtlich nicht vertieft, nur Flag.",
+    "feasibility_notes": "Machbar und hoch-relevant als Veredelungs-Layer, NICHT als eigener Trigger (trigger_strength=1: enthaelt kein zeitliches Ereignis). Empfohlener Stack: Adresse+Hauptrufnummer legal & guenstig via Google Places API (~3 USD/1000 Calls fuer Contact-SKU) ODER kommerzieller Telefonbuch-/Adress-Provider; Entscheidername aus North Data (legal, GmbH) bzw. wlw fuer KMU mit hinterlegtem Ansprechpartner. Direktdurchwahl/Mobil nur ueber Kauf-Provider (Cognism/Dealfront) - teuer pro Kontakt, aber genau das macht den Lead vom 50-EUR- zum Premium-Lead. Schwachstelle: Entscheider-NAME+DIREKTNUMMER skaliert nicht sauber/legal per Scrape (LinkedIn verboten); fuer kleine Solar-/Gewerbebetriebe (oft Einzelunternehmer/Inhaber) reicht Inhabername aus Branchenbuch + Festnetz meist aus. ROI-Hebel: bestehende MaStR-Leads automatisch durch diesen Stack jagen -> jeder Lead 'callable' machen -> Preisaufschlag.",
+    "tool_calls": [
+      {
+        "tool": "WebSearch",
+        "query": "Google Places API Pricing Felder Telefonnummer Adresse Place Details Kosten 2026",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "wlw Wer liefert was Firmendaten Ansprechpartner Telefon API scrapen Branchenbuch",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "LinkedIn Scraping verboten Nutzungsbedingungen Entscheider Kontaktdaten anreichern legal Deutschland",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://developers.google.com/maps/documentation/places/web-service/usage-and-billing",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://apify.com/santamaria-automations/wlw-de-scraper/api",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "11880 Branchenbuch Firmendaten scrapen API Telefonnummer Adresse Anbieter Datenanreicherung",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.safegraph.com/guides/google-places-api-pricing/",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "B2B Lead Anreicherung Anbieter Deutschland Ansprechpartner Telefon Echobot Cognism Dealfront Apollo Datenanreicherung",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "Geschaeftsfuehrer Name Telefon ermitteln Handelsregister North Data Firmenwissen Entscheider anreichern API",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "Telefonnummer zu Firmenadresse finden Datenanreicherung Telefonbuch DasTelefonbuch dasoertliche API Geschaeftskunden",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.cognism.com/blog/dealfront-alternatives",
+        "status": "ok"
+      }
+    ],
+    "verification": {
+      "holds": "ja",
+      "notes": "Bewertung haelt im Kern stand (holds=ja, mit einer Praezisierung beim access_mode). Alle genannten Anbieter sind real und korrekt beschrieben:\n\nPROVIDER VERIFIZIERT:\n- Dealfront/Echobot: bestaetigt als DACH-Marktfuehrer. Echobot+Leadfeeder-Merger 2022, 180 Mio EUR von Great Hill, explizit als Marktfuehrer DACH+Nordics positioniert, DSGVO-konforme B2B-Daten. (cision/dealfront)\n- Cognism Diamond Data: bestaetigt. Telefon-verifizierte Mobilnummern, explizit \"deepest Diamond data in UK, DACH, Nordics\" - exakt wie behauptet. (cognism.com/diamond-data)\n- North Data: Handelsregister-API bestaetigt (JSON/XML ueber HTTPS, liefert Geschaeftsfuehrer + Kontaktdaten via extras). ABER: API ist KOSTENPFLICHTIG (~500 EUR/Monat lt. Suche; GitHub-Doku: abrechenbar pro Unique-Request, nur Suggest-Search frei). Premium-Service-Account ab 49 EUR/Mt.\n- Schober DataUniverse: bestaetigt. 4,5 Mio Firmen, 4 Mio Entscheider, API-Zugang, telefonverifiziert, kommerziell.\n- Apify wlw-Actor: bestaetigt und sogar UNTERTRIEBEN - es gibt MEHRERE Actors (CodeByte, Plowdata, SantaMaria, barrierefix, blackfalcondata), was die \"DIY-Scrape ist Commodity\"-These zusaetzlich staerkt. SantaMaria deckt 625K+ Firmen DE/AT/CH.\n\n(a) ZUGANG: gemischt korrekt - aber nicht \"oeffentlich downloadbar\". Es ist API+Scrape+kostenpflichtig. North Data/Schober/Cognism/Dealfront sind alle PAID (kein freier Public-Download wie bei MaStR selbst). wlw via Scrape (DIY/Apify, billig). access_mode-Formulierung 'kostenpflichtig (gemischt je Layer)' ist somit zutreffend - die einzelne Nuance: North Data API ist paid, nicht frei.\n\n(b) FRISCHE: plausibel, konsistent mit Anbieter-Selbstbeschreibungen (Schober 'aktuell/telefonverifiziert'; North Data 'bei Notar-Eintrag' = passt zur Handelsregister-Mechanik, Anmeldepflicht innerhalb Frist). Google-Places-'fast-taeglich' nicht einzeln frisch geprueft, aber unstrittig/Allgemeinwissen.\n\n(c) EXISTIERENDER ANBIETER, DER GENAU DAS MACHT: NEIN gefunden. Kein Provider koppelt MaStR-Trigger-Event an exklusiven/frischen Lead. Die genannten Provider sind reine Enrichment-/Datenbank-Player. Das stuetzt die Differenzierungs-These (Wert aus Trigger-Kopplung, nicht aus Anreicherung an sich) klar.\n\nFAZIT zu expansion_value=4: angemessen. Dies ist ein Anreicherungs-LAYER (macht Leads wertvoller), kein neuer Trigger. Anreicherung ist nachweislich Commodity (stark besetzt + viele DIY-Scrape-Optionen), daher kommt der Mehrwert aus der Kopplung - exakt wie behauptet. Keine Abwertung noetig.\n\nDSGVO-FLAG (1 Zeile): Kontakt-/Entscheider-Anreicherung mit Telefonnummern ist DSGVO-sensitiv (North Data verlangt censor=true bei oeffentlicher Darstellung; Cognism scrubbt gegen DNC/Robinson-Listen) - vor Verkauf rechtlich pruefen.",
+      "corrected_access_mode": "API + Scrape + kostenpflichtig (gemischt je Layer) - bestaetigt. Praezisierung: kein freier Public-Download; kommerzielle Provider (North Data API ~500 EUR/Mt, Schober, Cognism, Dealfront) sind alle paid/API; wlw via guenstigem DIY-Scrape (Apify-Actors). Nur die Roh-Trigger (MaStR/Handelsregister) sind oeffentlich frei - die Anreicherungs-Layer selbst sind paid/scrape.",
+      "corrected_freshness": "Wie behauptet plausibel: Branchenbuecher/Places haeufig aktualisiert; kommerzielle Provider laufend/telefonverifiziert (Schober 'aktuell, telefonverifiziert'); Handelsregister/North Data bei Eintrag (Anmeldepflicht innerhalb Frist). Keine Korrektur noetig; einzelne 'fast-taeglich'-Angaben nicht atomar verifiziert, aber unstrittig.",
+      "competition_check": "Bestaetigt und sogar verstaerkt. Stark besetzter Markt: Dealfront/Echobot (DACH-Marktfuehrer, verifiziert), Cognism (Diamond-Daten DACH-Tiefe verifiziert), Schober/Capaneo (4,5 Mio Firmen, verifiziert), North Data (HR-API, verifiziert), plus MEHRERE wlw-Apify-Actors (mehr als 1 behauptet). Anreicherung = Commodity bestaetigt. ENTSCHEIDEND: Kein Anbieter gefunden, der MaStR-Trigger an frischen exklusiven Lead koppelt -> Differenzierungs-These haelt.",
+      "evidence_urls": [
+        "https://news.cision.com/de/san-francisco-oy/r/aus-echobot-und-leadfeeder-wird-dealfront---die-einzigartige-go-to-market-plattform-fur-europa,c3746080",
+        "https://www.cognism.com/diamond-data",
+        "https://github.com/northdata/api/blob/master/doc/data-api-userguide/data-api-userguide.md",
+        "https://www.northdata.com/",
+        "https://schober.de/datauniverse-2/",
+        "https://apify.com/santamaria-automations/wlw-de-scraper/api/python",
+        "https://apify.com/codebyte/wer-liefert-was-b2b-marketplace/api",
+        "https://www.marktstammdatenregister.de/MaStR"
+      ],
+      "tool_calls": [
+        {
+          "tool": "WebSearch",
+          "query": "Dealfront Echobot DACH B2B sales intelligence Marktführer",
+          "status": "ok - bestaetigt DACH-Marktfuehrer"
+        },
+        {
+          "tool": "WebSearch",
+          "query": "Cognism verified mobile numbers DACH Germany Diamond Data",
+          "status": "ok - bestaetigt DACH Diamond-Tiefe"
+        },
+        {
+          "tool": "WebSearch",
+          "query": "North Data API Handelsregister company data Germany",
+          "status": "ok - API bestaetigt, paid"
+        },
+        {
+          "tool": "WebSearch",
+          "query": "Apify wlw 'Wer liefert was' scraper actor",
+          "status": "ok - mehrere Actors, untertrieben"
+        },
+        {
+          "tool": "WebSearch",
+          "query": "Schober DataUniverse B2B Adressdaten Firmendaten Deutschland",
+          "status": "ok - bestaetigt 4,5M Firmen"
+        },
+        {
+          "tool": "WebFetch",
+          "query": "North Data API pricing/access github docs",
+          "status": "ok - kostenpflichtig bestaetigt, nur Suggest-Search frei"
+        },
+        {
+          "tool": "WebSearch",
+          "query": "Lead Anbieter Trigger Event MaStR Photovoltaik Vertrieb Adressen",
+          "status": "ok - kein Trigger-Kopplungs-Anbieter gefunden"
+        }
+      ]
+    }
+  },
+  {
+    "source_name": "Sales-Intelligence Trigger-Daten-Anbieter DACH (Dealfront/Echobot, Implisense, Schober/Capaneo)",
+    "category": "D7 fertige-Daten",
+    "unlocks": [
+      "Buy-vs-build-Entscheid: TARGET/Implisense als generischer Trigger-Layer existiert bereits, schlaegt aber NICHT auf MaStR-PV-Granularitaet durch -> Bestaetigung der eigenen Nische",
+      "Potenzieller Anreicherungs-Lieferant: Implisense-API (Handelsregister, taeglich, Management/Kontakt, 2.5 Mio Firmen) als Make-or-Buy-Baustein fuer Ansprechpartner-Anreicherung statt Eigen-Scraping",
+      "Schober/Capaneo (4.5 Mio Firmen + 4 Mio Entscheider mit Telefon/E-Mail) als Bulk-Kontakt-Append-Lieferant pro Lead",
+      "Echobot/Dealfront DATACARE als Reachability-/Dublettenpruefung fuer verkaufte Leads (Qualitaetssiegel)",
+      "Erkenntnis: keiner dieser Anbieter verkauft GEBIETS-EXKLUSIVE frische Energie-Trigger -> Markt-Luecke fuer eigenes Produkt bestaetigt"
+    ],
+    "access_mode": "kostenpflichtig",
+    "access_detail": "Drei unterschiedliche Modelle. (1) Dealfront/Echobot TARGET: SaaS-Abo, Preise nur auf Anfrage (Form/Tel +49 721 500 57 501), kein Self-Service-Bulk-Export; 30+/33 'Sales Trigger Events' aus Handelsregister, Online-Medien, Social, Stellenanzeigen; DATACARE-Referenzbasis ~1.2 Mio DACH-Firmen. (2) Implisense: API-first, ueber RapidAPI (Free-Einstieg dann per-Call) und AWS Marketplace (pay-per-use, kein Grundpreis); Dienstleistungen Portfolio/Potenzialanalyse ab ~3.000 EUR, Signal Retainer ab ~1.500 EUR/Monat; Basisprofile auf implisense.com kostenlos einsehbar; 2.5 Mio aktive DE-Firmen, Latenz <180ms. (3) Schober/Capaneo: klassischer Adress-/Datenshop, Kauf von Selektionen mit Telefon/E-Mail-Append, 4.5 Mio Firmen + 4 Mio Entscheider, Preise auf Anfrage/Shop. Alle kostenpflichtig, keine echte kostenlose Massendownload-Quelle.",
+    "freshness": "woechentlich",
+    "key_fields": [
+      "Firmen-Stammdaten (Name, Rechtsform, Adresse)",
+      "Branche/WZ + Unternehmensgroesse",
+      "Management/Geschaeftsfuehrer + Entscheider (Schober: 2. Ebene)",
+      "Umsatz/Gewinn/Mitarbeiterzahl (Implisense, Bilanzdaten)",
+      "Trigger-/Signal-Events: Management-Wechsel, Expansion, Neubau/Baubeginn/Bauvorhaben, Stellenangebote, Finanzierung, Messeauftritt, Umzug/Relocation, Insolvenz",
+      "Kontaktdaten: oeffentliche E-Mail + Telefonnummer (Echobot/Dealfront), Telefon/E-Mail-Append (Schober), Kontaktdaten via Implisense-API"
+    ],
+    "has_contact_or_address": "ja",
+    "trigger_strength": 2,
+    "expansion_value": 3,
+    "competition": "Generische Trigger-Daten werden bereits aktiv verkauft: Dealfront/Echobot (TARGET, 33 Trigger-Events inkl. 'Bauvorhaben/Neubau' und 'Expansion'), Implisense (Handelsregister-Signale via API/Signal Retainer), Schober/Capaneo (Adress-Append). ABER: KEINER verkauft gebiets-exklusive, energiespezifische MaStR-PV-Frischsignale; 'Bauvorhaben' ist nur grob filterbar, kein PV/Speicher-Detail, kein Exklusiv-pro-Gebiet-Modell. -> Eher Lieferant/Benchmark als direkter Wettbewerber im PV-Trigger-Segment; im breiten B2B-Trigger-Markt jedoch starke Inkumbenten.",
+    "best_urls": [
+      "https://www.echobot.de/target/",
+      "https://www.dealfront.com/our-data/",
+      "https://implisense.com/de/api",
+      "https://implisense.com/en/pricing",
+      "https://schober.de/datauniverse-2/",
+      "https://www.echobot.de/preise/"
+    ],
+    "access_mode_note": "kostenpflichtig",
+    "legal_flag": "DSGVO-Flag: Anbieter werben mit 'DSGVO-konform aus oeffentlichen Quellen' (B2B-Kontaktdaten, berechtigtes Interesse) - beim Weiterverkauf eigener angereicherter Leads gilt diese Konformitaet NICHT automatisch (1-Zeilen-Flag, nicht vertieft).",
+    "feasibility_notes": "Klarer Buy-vs-build-Befund: Generische Trigger-Plattformen existieren und sind ausgereift, aber ihr Trigger-Set ist Handelsregister-/Web-zentriert; das heisseste Energie-Signal (neue MaStR-Anlage) ist dort NICHT als dedizierter, gebiets-exklusiver, frischer Trigger verfuegbar. Empfehlung: Eigenes MaStR-/Energie-Trigger als Kern behalten (Differenzierung), und Implisense-API ODER Schober/Capaneo als Anreicherungs-Lieferant fuer Ansprechpartner+Telefon evaluieren statt Eigen-Scraping -> wertvollerer Lead bei geringerem Bau-Aufwand. Implisense ist wegen API-first + pay-per-use (RapidAPI/AWS) am leichtesten technisch andockbar; Schober am staerksten bei Telefon/Entscheider-Tiefe; Dealfront DATACARE als Reachability-/Validierungsschicht. Preise grossteils nur auf Anfrage -> reale Stueckkosten pro Lead vor Integration mit Sales-Gespraech verifizieren. trigger_strength niedrig (2), weil diese Quellen primaer Anreicherung/Benchmark liefern, kein neues heisses Energiesignal.",
+    "tool_calls": [
+      {
+        "tool": "WebSearch",
+        "query": "Dealfront Echobot Sales Trigger Events Datenanreicherung Firmendaten Deutschland",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "Implisense Trigger-Events Firmendaten API Preise Deutschland Sales Intelligence",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "Schober Adressen B2B Datenanreicherung Trigger Energie Bau Firmenadressen Telefon",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.dealfront.com/our-data/ (301 redirect zu leadfeeder.com)",
+        "status": "error"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://implisense.com/de/api",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://blog.implisense.com/tag/trigger-event/ (302 redirect)",
+        "status": "error"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.dealfront.com/connect/ (301 redirect zu leadfeeder.com)",
+        "status": "error"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://implisense.com/",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.echobot.de/target/",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "Echobot Dealfront TARGET Trigger-Events Liste Expansion Bauvorhaben Investition Standort Energie",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.echobot.com/sales-trigger/ (301 redirect zu dealfront.com)",
+        "status": "error"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "Dealfront Echobot TARGET Preise Implisense Preise pro Abfrage",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://implisense.com/en/pricing",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.echobot.de/preise/",
+        "status": "ok"
+      }
+    ]
+  },
+  {
+    "source_name": "Kommerzielle/offizielle MaStR-Feeds & APIs + AT/CH-Analoga (E-Control Anlagenregister, Pronovo via opendata.swiss)",
+    "category": "D1 MaStR-Neusignal",
+    "access_mode": "offen-Download / API",
+    "access_detail": "DE/MaStR: kostenlos & offiziell, 3 Zugaenge - (a) gefilterter CSV-Export der oeffentlichen Einheitenuebersicht bis 25.000 Datensaetze, (b) Gesamtdatenexport als ZIP/XML >1GB, taeglich ~05:00 aktualisiert, (c) SOAP-Webdienst-API (Registrierung + Credentials noetig). Open-Source-Tooling fertig vorhanden (open-MaStR Python -> SQLite >5GB; bundesAPI marktstammdaten-api; marktstammdatenregister.dev). KEIN klar sichtbares kommerzielles Turnkey-Feed-Produkt gefunden -> Sourcing per DIY/Open-Source abkuerzbar, kommerzieller Lead-Layer scheinbar frei. AT/E-Control: anlagenregister.at oeffentlich, Excel-Export, keine dokumentierte API, gespeist aus EAG-Herkunftsnachweis-DB. CH/Pronovo: eigenes Portal zugangsbeschraenkt (Trader/Betreiber-Account), ABER KEV/EIV-Anlagen seit 2021 als Open Data auf opendata.swiss (CSV, regelmaessig aktualisiert, via BFE/pvpower.ch).",
+    "freshness": "DE: realtime-nah (Gesamtexport taeglich 05:00; Webdienst laufend). AT: unklar (Excel-Snapshot). CH: regelmaessig aktualisiert, eher monatlich/statisch.",
+    "key_fields": [
+      "Inbetriebnahmedatum",
+      "Registrierungsdatum (Neueintrag-Trigger)",
+      "Energietraeger (PV/Speicher/Wind)",
+      "Nettonennleistung",
+      "PLZ + Ort",
+      "Betreibername (NUR Organisationen)",
+      "Betriebsstatus",
+      "MaStR-Einheiten-/Akteursnummer",
+      "Letzte Aktualisierung"
+    ],
+    "has_contact_or_address": "teilweise",
+    "trigger_strength": 4,
+    "expansion_value": 3,
+    "competition": "DE-MaStR-Rohdaten als Trigger bereits Kern des bestehenden Geschaefts; Open-Source-Pipelines (open-MaStR, bundesAPI, marktstammdatenregister.dev) machen Sourcing trivial -> niedrige Eintrittshuerde, viele potenzielle Nachahmer. Kein dediziertes kommerzielles MaStR-Lead-Feed-SaaS in den Treffern sichtbar (Wettbewerb eher diffus). AT/CH-Register-Daten fuer Lead-Akquise: kein konkreter Anbieter genannt -> wahrscheinlich frei.",
+    "unlocks": [
+      "Geo-Expansion AT: PV/Speicher-Leads aus E-Control-Anlagenregister fuer dieselben Kaeufertypen (Speicher-Nachruester, PV-Versicherer) in OE",
+      "Geo-Expansion CH: KEV/EIV-Anlagen aus opendata.swiss/Pronovo als CH-Trigger",
+      "Sourcing-Abkuerzung DE: Open-Source-Pipeline statt Eigenbau-Scraper, schnellere taegliche Frische",
+      "Trennung Org- vs. Privatbetreiber als Lead-Qualitaetsfilter (Gewerbe-Fokus)"
+    ],
+    "legal_flag": "DE: Betreiber-Kontaktdaten (Tel/E-Mail) stets vertraulich, natuerliche Personen nicht veroeffentlicht; oeffentliche Nutzung erlaubt, aber Anreicherung/Direktansprache DSGVO-sensibel. AT/CH analog: Open-Data-Lizenzbedingungen + Personenbezug pruefen.",
+    "best_urls": [
+      "https://www.marktstammdatenregister.de/MaStRHilfe/subpages/datenexport.html",
+      "https://github.com/OpenEnergyPlatform/open-MaStR",
+      "https://github.com/bundesAPI/marktstammdaten-api",
+      "https://anlagenregister.at/",
+      "https://opendata.swiss/de/dataset/photovoltaik-grossanlagen-in-der-schweiz"
+    ],
+    "feasibility_notes": "DE-Trigger (Neueintrag PV/Speicher) ist machbar und frisch (taeglicher Gesamtexport + Webdienst), Filtern nach Inbetriebnahme-/Registrierungsdatum moeglich. ABER: Kerneinschraenkung fuer Anreicherung = MaStR liefert KEINE Tel/E-Mail und KEINE Strasse in Basisuebersicht; Betreibername nur bei Organisationen, PLZ+Ort vorhanden -> Adress-/Ansprechpartner-Anreicherung muss extern erfolgen (Handelsregister/Impressum/Telefonbuch). AT (E-Control): nur Excel-Export, keine API, Feldtiefe + Frische unklar -> vor Produktversprechen verifizieren. CH (Pronovo): direktes Portal gesperrt, aber opendata.swiss-Umweg funktioniert; Granularitaet (genaue Adresse?) und Aktualisierungstakt noch zu pruefen. Gesamtwert: solider Geo-Expansions-Hebel (AT/CH) + Sourcing-Beschleunigung, aber KEIN Anreicherungs-Durchbruch (Kontakt fehlt ueberall).",
+    "tool_calls": [
+      {
+        "tool": "WebSearch",
+        "query": "Marktstammdatenregister API kommerzieller Feed Anbieter MaStR Daten kaufen",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "MaStR API Schnittstelle Marktstammdatenregister Entwickler Gesamtdatenexport download",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "E-Control Anlagenregister Oesterreich PV-Anlagen Daten download API",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "Pronovo Schweiz Anlagenregister Photovoltaik Daten Herkunftsnachweis API export",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.marktstammdatenregister.de/MaStRHilfe/subpages/datenexport.html",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://anlagenregister.at/",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "MaStR Daten Anbieter Solaranlagen Leads PV-Anlagen Adressen kaufen kommerziell Dienstleister",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "MaStR Gesamtdatenexport Betreiber Marktakteur Strasse Adresse oeffentlich natuerliche Person",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "MaStR API as a service Anbieter Photovoltaik Anlagen Daten aufbereitet Vertrieb Akquise Tool",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.e-control.at/en/anlagenregister",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.marktstammdatenregister.de/MaStR/Einheit/Einheiten/OeffentlicheEinheitenuebersicht",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "Pronovo Anlagendaten Open Data opendata.swiss Photovoltaik Anlagen Liste Schweiz download",
+        "status": "ok"
+      }
+    ]
+  },
+  {
+    "source_name": "EU-Emissionshandel / DEHSt-Anlagenliste (ETS-pflichtige stationaere Anlagen DE) + EUTL/Union Registry + nEHS/BEHG (DEHSt im UBA)",
+    "category": "D5 Foerder",
+    "unlocks": [
+      "Industrie-Eigenverbrauchs-PV / PPA / Gruenstrom-Anbieter (Zielkunden = energie-/CO2-intensive Werke)",
+      "Energieberatung & ISO-50001 / Energieaudit-Auditoren",
+      "Dekarbonisierungs- / Effizienz-Contractoren (Waermerueckgewinnung, Elektrifizierung, Abwaermenutzung)",
+      "Carbon-Accounting / CO2-Software (ESG/CSRD-Reporting)",
+      "Industriebatterie- & Lastmanagement-Anbieter (Peak-Shaving fuer energieintensive Betriebe)",
+      "Foerdermittelberater / EEW-Antragsberatung (Bundesfoerderung Energieeffizienz Wirtschaft)"
+    ],
+    "access_mode": "offen-Download",
+    "access_detail": "DEHSt-Anlagenliste frei downloadbar als PDF (kein Excel/CSV) auf dehst.de, Datei 2024 ca. 7MB, 52 Seiten, ~1.827 Anlagen. PDF ist text-extrahierbar (pdftotext liefert saubere Tabellenzeilen mit Betreiber/Anlagenname/PLZ/Standort/VET-Emissionen/Zuteilung/Haupttaetigkeit) -> Parsing noetig, aber machbar (kein OCR). Aggregierte Variante (nur nach Land/Aktivitaet, KEINE Anlagennamen) bei EEA ETS Data Viewer + EEA Datahub. Echte per-Anlage-Strukturdaten zusaetzlich via EU Union Registry / EUTL (Public Reports, Excel, ec.europa.eu/clima) und als fertige CSV-Open-Data bei euets.info (Jan Abrell, inkl. NACE-Sektor + ORBIS-IDs) - aber 3rd-party/akademisch und weniger frisch. nEHS/BEHG (Brennstoff-Inverkehrbringer): KEINE oeffentliche Einzelliste der Verantwortlichen gefunden - nur Verfahrensdoku -> als Trigger nicht nutzbar.",
+    "freshness": "statisch",
+    "trigger_strength": 2,
+    "expansion_value": 4,
+    "competition": "Daten selbst werden akademisch/oeffentlich aufbereitet (euets.info/Jan Abrell als CSV; EEA Data Viewer; Sandbag EU-ETS-Dashboard; datahub.io). Als kommerzielle Lead-/Trigger-Maschine fuer DE-Vertrieb an PV/Energieberatung kein klarer Anbieter gefunden -> als Lead-Produkt weitgehend frei. Industrie-Adressdaten generell besetzt durch Firmendatenbanken (Bisnode/Dun&Bradstreet, Bundesanzeiger/Northdata), aber nicht mit ETS-Emissions-Verknuepfung.",
+    "best_urls": [
+      "https://www.dehst.de/SharedDocs/downloads/DE/anlagenlisten/2021-2030/2024.html",
+      "https://www.dehst.de/SharedDocs/downloads/DE/anlagenlisten/2021-2030/2024.pdf?__blob=publicationFile&v=7",
+      "https://www.dehst.de/SharedDocs/downloads/DE/anlagenlisten/2021-2030/2023_Erlaeuterungen.pdf?__blob=publicationFile&v=3",
+      "https://union-registry-data.ec.europa.eu/",
+      "https://www.euets.info/",
+      "https://www.eea.europa.eu/en/analysis/maps-and-charts/emissions-trading-viewer-1-dashboards"
+    ],
+    "key_fields": [
+      "Anlagen-ID im Unionsregister",
+      "Anlagen-Nummer (DEHSt-Aktenzeichen)",
+      "Betreiber (Firmenname)",
+      "Anlagenname",
+      "Bundesland",
+      "PLZ des Standortes",
+      "Standort/Ort der Anlage",
+      "Verifizierte Emissionen (VET) pro Jahr in t CO2-Aeq (harter Verbrauchs-/Groessen-Proxy)",
+      "Kostenlose Zuteilung pro Jahr in EUA",
+      "Kleinemittent-Flag / neuer Anwendungsbereich 2024",
+      "Haupttaetigkeit nach TEHG + Beschreibung (Branche)"
+    ],
+    "has_contact_or_address": "teilweise",
+    "trigger_strength_note": "n/a",
+    "expansion_value_note": "n/a",
+    "legal_flag": "Oeffentlich veroeffentlichte Behoerdendaten (Firmen/Anlagen), aber kommerzielle Weiterverkauf-Nutzung -> UrhG/Datenbankrecht-Hinweis + bei natuerlichen Personen als Betreiber DSGVO pruefen (1-Zeilen-Flag, nicht vertieft).",
+    "competition_note": "n/a",
+    "feasibility_notes": "Stark als ANREICHERUNG/Ziel-Liste, schwach als FRISCHER Trigger. Plus: vollstaendiger Census aller energie-/CO2-intensiven Industriebetriebe DE (~1.827), mit hartem Emissions-Proxy zur Lead-Qualifizierung (Anlagengroesse/Energiekosten) und Branche -> ideal um Zielfirmen fuer Industrie-PV/PPA/Energieberatung/Carbon-Software zu identifizieren und zu priorisieren. Minus: nur 1x/Jahr aktualisiert (Snapshot Anfang Mai, Publikation Mitte Juli) -> KEIN frisches Event/Neusignal pro Gebiet, kaum 'exklusiv & frisch' verkaufbar. KEIN Ansprechpartner/Telefon und KEINE Strasse - nur Betreiber-Firmenname + PLZ + Ort -> separate Anreicherung (Telefon/Geschaeftsfuehrer/Strasse) zwingend (z.B. ueber Northdata/Handelsregister/Web). Steigende CO2-Preise + sinkender Cap erzeugen branchenweiten Handlungsdruck (Makro-Signal), aber kein anlagenscharfer Zeitpunkt. Empfehlung: als statische 'Industrie-Target-Datenbank mit CO2/Energie-Score' nutzen, Trigger ueber andere Quellen (z.B. neue Genehmigung/Bauantrag) draufsetzen.",
+    "tool_calls": [
+      {
+        "tool": "WebSearch",
+        "query": "DEHSt Anlagenliste emissionshandelspflichtige Anlagen Deutschland Liste Betreiber download",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "EUTL Union Registry public reports verified emissions Germany installations download",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.dehst.de/SharedDocs/downloads/DE/anlagenlisten/2021-2030/2024.html",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "DEHSt BEHG nEHS Brennstoffemissionshandel verantwortliche Liste Inverkehrbringer oeffentlich",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.dehst.de/SharedDocs/downloads/DE/anlagenlisten/2021-2030/2024.pdf (Cover-Bild, nur via pdftotext lokal auswertbar)",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.eea.europa.eu/en/analysis/maps-and-charts/emissions-trading-viewer-1-dashboards",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://union-registry-data.ec.europa.eu/ (JS-lastig, wenig Inhalt)",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.euets.info/ (JS-lastig, wenig Inhalt)",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "EUTL installation data fields name address holder permit main activity verified emissions euets.info database CSV",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "DEHSt Anlagenliste Spalten Anlagenname Betreiber PLZ Ort Haupttaetigkeit verifizierte Emissionen Zuteilung Erlaeuterungen",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.dehst.de/SharedDocs/downloads/DE/anlagenlisten/2021-2030/2023_Erlaeuterungen.pdf (lokal via pdftotext: vollstaendige Spaltenliste bestaetigt)",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.euets.info/static/download/Description_EUTL_database.pdf",
+        "status": "error"
+      }
+    ]
+  },
+  {
+    "source_name": "PRTR / Schadstoffregister (thru.de, UBA) + 4. BImSchV-Genehmigungsverfahren via UVP-Portal (uvp-verbund.de)",
+    "category": "D1 MaStR-Neusignal",
+    "unlocks": [
+      "Industrie-/Gewerbedach-PV-Anbieter (energieintensive Betriebe als Verbrauchs-Proxy ueber Brennstoff-/Energiedaten)",
+      "Energie-Contracting / Waermecontracting (Anlagen mit hohem Brennstoffeinsatz)",
+      "Industrielle Abwaerme-Nutzung / Waermeplanung",
+      "Energiemanagement-/ISO-50001-Berater",
+      "Umwelt-/Betriebs-/Umwelthaftpflicht-Versicherer & Makler (Schadstoffemittenten als Risiko-Cluster)",
+      "BImSchG-/Umwelt-/Genehmigungsberater (FRUEH-Lead bei laufendem Genehmigungs-/Erweiterungsverfahren via UVP-Portal)",
+      "Anlagenbauer/EPC, Brandschutz/Sicherheit (Neu-/Erweiterungsbau-Trigger)"
+    ],
+    "access_mode": "offen-Download",
+    "access_detail": "thru.de: PRTR-Gesamtdatenbestand 2007-2024 frei und ohne Login als SQLite-Datenbank + Excel/CSV downloadbar (Stand SQLite 09.02.2026); zusaetzlich Recherche im Portal. Datensaetze auch ueber GovData (offene Lizenz). UVP-Portal (uvp-verbund.de): kostenloses, werbefreies Webportal mit Such-, Karten- und Kategorie-Filter; laeuft auf InGrid -> bietet OGC-Maschinen-Schnittstellen (CSW/Suche, WMS, ATOM/WFS) und URL-parametrisierbare Karte -> programmatisch abfragbar/scrapebar, ein klassischer Open-Data/Bulk-Download der Verfahrensliste ist aber nicht prominent ausgewiesen. Praxis: thru.de = Bulk-Download, UVP = Scrape/CSW-Abfrage.",
+    "freshness": "monatlich",
+    "trigger_strength": 3,
+    "expansion_value": 4,
+    "competition": "Keine spezialisierten Lead-Verkaeufer auf PRTR/UVP-Basis konkret gefunden; Nutzung bisher v.a. NGO/Journalismus/Behoerden; UVP-Auslegungen werden von Beratern manuell beobachtet -> produktisierter exklusiver Frisch-Feed ist Nische/frei.",
+    "best_urls": [
+      "https://www.thru.de/thrude/downloads/",
+      "https://www.govdata.de/daten/-/details/d97e5439-df03-463f-ae6a-302299874b04",
+      "https://www.uvp-verbund.de/",
+      "https://www.umweltbundesamt.de/publikationen/schadstoffe-im-prtr-situation-in-deutschland"
+    ],
+    "key_fields": [
+      "Betreiber/Betriebseinrichtungsname",
+      "exakte Standortadresse (von Landesbehoerde vorbelegt)",
+      "Betriebseinrichtungsnummer",
+      "Branche/NACE-Taetigkeit + Anhang-I-Taetigkeit",
+      "Berichtsjahr + zustaendige Behoerde + Bundesland",
+      "Schadstofffreisetzungen Luft/Wasser/Boden (Mengen)",
+      "Abfallverbringung",
+      "indirekt Brennstoff-/Energie-/Kapazitaetsindikatoren als Verbrauchs-Proxy",
+      "UVP-Portal zusaetzlich: Antragsteller, Anlagentyp (z.B. 4.BImSchV/SS10), Verfahrensstatus, Auslegungstermine/Fristen, Geokoordinaten, Dokumente"
+    ],
+    "has_contact_or_address": "teilweise",
+    "legal_flag": "Amtliche/offene Umweltdaten (PRTR oeffentlich per Gesetz, UVP-Bekanntmachungen oeffentlich); Betreiberadressen i.d.R. Firmendaten, Anreicherung mit personenbezogenen Ansprechpartnern bleibt DSGVO-/UWG-relevant (1-Zeilen-Flag, nicht vertieft).",
+    "feasibility_notes": "Zwei getrennte Hebel in einer Quelle: (1) thru.de PRTR = sofort nutzbarer Bulk-Download (SQLite/Excel, offene Lizenz) mit Adresse+NACE+Schadstoff-/Energiedaten -> idealer STATISCHER FILTER, um energieintensive Industrie-/Gewerbebetriebe als hochwertige Zielliste fuer Dach-PV/Contracting/Energiemanagement/Umweltversicherer zu segmentieren; KEIN frisches Trigger-Event (Jahres-Lag). Kein Ansprechpartner/Telefon -> separate Anreicherung noetig, aber praezise Firma+Adresse+Branche vorhanden = guter Ankerdatensatz. (2) UVP-Portal = der eigentliche FRUEH-Trigger: laufende 4.BImSchV-/UVP-Genehmigungs- und Erweiterungsverfahren mit Auslegungsterminen signalisieren Neu-/Umbau einer Anlage Monate vor Inbetriebnahme -> sehr wertvoll fuer Anlagenbauer, Genehmigungs-/Umweltberater, Contracting. Aufwand: thru.de trivial; UVP erfordert Scrape/CSW-Parsing pro Bundesland-Verfahren + Normalisierung. Empfehlung: thru.de als Anreicherungs-/Segmentierungslayer, UVP als neues Trigger-Produkt.",
+    "tool_calls": [
+      {
+        "tool": "WebSearch",
+        "query": "thru.de PRTR Daten Download Datensatz Schadstoffregister Betreiber Adresse",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "UVP-Portal uvp-verbund.de BImSchG Genehmigungsverfahren oeffentliche Auslegung Anlage Industrie",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.thru.de/thrude/downloads/",
+        "status": "error"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.uvp-verbund.de/",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.govdata.de/daten/-/details/d97e5439-df03-463f-ae6a-302299874b04",
+        "status": "error"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "thru.de PRTR Betriebseinrichtungen Anzahl Anlagen Stammdaten Felder NACE Adresse Berichtsjahr 2024",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "uvp-verbund.de API Schnittstelle Open Data Download CSV Datenexport Auslegung Frist",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "thru.de PRTR Daten 2024 veroeffentlicht Berichtsjahr Meldepflicht Verzoegerung wie aktuell jaehrlich",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "UVP-Portal CSW Schnittstelle InGrid Geodaten Recherche Vorhaben Antragsteller Standort Karte",
+        "status": "ok"
+      }
+    ]
+  },
+  {
+    "source_name": "Energieeffizienzklasse/Energiekennwert aus Immobilienportal-Inseraten (GEG §87 Pflichtangabe; ImmoScout24/Immowelt/Immonet/Kleinanzeigen) + DIBt-Registriernummer (Kontroll-Stichprobe)",
+    "category": "D2 Register",
+    "unlocks": [
+      "SHK/Waermepumpen-Installateure (Heizungstausch bei schlechtem Kennwert)",
+      "Daemmung/Fassade/Sanierungs-Handwerk",
+      "Energieberater (BAFA-iSFP, individueller Sanierungsfahrplan)",
+      "Sanierungs-/KfW-Finanzierung & Foerdermittel-Vermittler",
+      "PV-Versicherer/Makler & Ausstatter ueber das Gewerbe-Inserat selbst (Eigentuemer-/Mieterwechsel als Trigger)"
+    ],
+    "access_mode": "Scrape",
+    "access_detail": "DIBt-Register = Sackgasse (nicht oeffentlich, keine Adresse/Klasse abfragbar, nur Behoerden/Aussteller). Nutzbar ist nur der Inserate-Scrape: GEG §87 erzwingt Energie-Pflichtangaben in jeder Anzeige (Bussgeld bis 10k). Wohngebaeude=Effizienzklasse+Kennwert; Gewerbe/Nichtwohngebaeude=NUR Endenergiekennwert (keine Klasse). Scrapebar via Apify-Actors (~69 USD/Mo, inkl. Klasse, Adresse, Makler-Telefon, Gewerbe-Typen); ImmoScout24 mit Akamai/DataDome+DE-Geofencing geschuetzt, offizielle API nur B2B.",
+    "freshness": "realtime",
+    "key_fields": [
+      "Energieeffizienzklasse A+ bis H (nur Wohngebaeude)",
+      "Endenergiekennwert kWh/m2a (Gewerbe: Heizung/Strom getrennt)",
+      "Art Energieausweis",
+      "wesentliche Energietraeger Heizung",
+      "Baujahr",
+      "vollstaendige Objektadresse",
+      "Flaeche/Objekttyp (INDUSTRY/OFFICE/STORE)",
+      "Makler-Name + Telefon (nicht Eigentuemer)"
+    ],
+    "has_contact_or_address": "teilweise",
+    "trigger_strength": 3,
+    "expansion_value": 4,
+    "competition": "Generischer Waermepumpen-/Sanierungs-Lead-Markt voll besetzt (green-power-concept.de, powerleads.de, leadsagentur.de) aber als Consumer-Consent-Leads; der scrape-getriggerte Gewerbe-Play nach Effizienzklasse wirkt frei.",
+    "best_urls": [
+      "https://geg-info.de/geg_2024/087_%C2%A7_pflichtangaben_in_einer_immobilienanzeige.htm",
+      "https://www.bbsr-geg.bund.de/GEGPortal/DE/Energieausweise/Immobilienanzeigen/Immobilienanzeigen_node.html",
+      "https://apify.com/clearpath/immoscout24-api-pro",
+      "https://www.energyausweis.de/blog/die-registriernummer-bei-energieausweisen",
+      "https://www.dibt.de/de/service/faqs/geg-registrierstelle-und-elektronische-stichprobenkontrolle"
+    ],
+    "legal_flag": "Inserate-Scraping verstoesst meist gegen Portal-AGB + DB-Herstellerrecht (§87b UrhG) und beruehrt DSGVO beim Makler-Kontakt; Effizienzklasse ist zwar publizierte Pflichtangabe, aber Adresse+Kontakt-Kombination ist heikel.",
+    "tool_calls": [
+      {
+        "tool": "WebSearch",
+        "query": "Energieausweis Pflichtangabe Immobilieninserat Energieeffizienzklasse Energiekennwert GEG",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "DIBt Registriernummer Energieausweis Stichprobenkontrolle Register abrufbar",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "Gewerbeimmobilien Inserate scrapen Energieeffizienzklasse Adresse ImmoScout24 API",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.dibt.de/de/service/faqs/geg-registrierstelle-und-elektronische-stichprobenkontrolle",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.bbsr-geg.bund.de/GEGPortal/DE/Energieausweise/Immobilienanzeigen/Immobilienanzeigen_node.html",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://apify.com/clearpath/immoscout24-api-pro",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.energyausweis.de/blog/die-registriernummer-bei-energieausweisen",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "Leads Sanierungsbedarf Energieeffizienzklasse G H Gewerbeimmobilien Energieberater Waermepumpe Adressdaten kaufen Anbieter",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "kommunale Waermeplanung Daten offen Heizungsregister Gebaeude Sanierungsfahrplan Trigger Leads",
+        "status": "ok"
+      }
+    ],
+    "feasibility_notes": "DIBt-Registriernummer-Angabe aus dem Kandidaten ist als Datenquelle untauglich (nicht oeffentlich, kein Adress-/Klassen-Abruf). Werthebel liegt allein im Portal-Scrape. Staerke: gesetzlich erzwungene, real-time Daten mit Adresse + Sanierungs-Proxy + Makler-Kontakt; eroeffnet komplett neue Kaeufer-Cluster (SHK/Waermepumpe, Daemmung, Energieberater, Sanierungs-Finanzierung) jenseits der heutigen 2 Kaeufer. Schwaeche: (a) Gewerbe-Objekte haben keine Effizienzklasse, nur Kennwert -> Filter muss auf kWh/m2a-Schwelle statt G/H; (b) Kontakt = Makler/Anbieter, NICHT Gebaeudeeigentuemer -> Anreicherung auf Eigentuemer muss separat (Grundbuch/Handelsregister-Crossref); (c) rechtlich/AGB-seitig riskanteste Quelle des Sets, Anti-Bot-Schutz erhoeht Betriebsaufwand; (d) Inserat = ohnehin am Markt -> 'Exklusivitaet pro Gebiet' schwer zu garantieren, da Daten halb-oeffentlich. Pragmatisch: als Anreicherungs-/Cross-Layer auf bestehende Trigger (z.B. MaStR-PV-Adresse mit Effizienzklasse anreichern) wertvoller denn als eigenstaendiger exklusiver Trigger."
+  },
+  {
+    "source_name": "Kommunale Wärmeplanung / Wärmeplanungsgesetz (WPG) — Eignungsgebiete & Wärmenetz-Ausbaugebiete (Geoportale, govdata, Landes-Energieagenturen, KWW/BBSR)",
+    "category": "D2 Register",
+    "unlocks": [
+      "Wärmepumpen-/SHK-Anbieter: Gebietsmarketing in NICHT-Fernwärme-/dezentral-Eignungsgebieten (Pflicht-Markt durch GEG/WPG)",
+      "Fernwärme-Versorger / Stadtwerke: Anschluss-Akquise in geplanten Wärmenetz-Ausbaugebieten (adress-genaue Zielgebiete)",
+      "Energieberater & GEG-Pflicht-Beratung: Quartiere mit anstehender Heizungs-Entscheidung",
+      "Fördermittel-Berater (BEG/BAFA/KfW-Heizungsförderung): Eigentümer in dezentral-Gebieten",
+      "Geothermie-/Erdwärmesonden-Bohrfirmen in Gebieten mit ausgewiesenem oberflächennahem Geothermie-Potenzial",
+      "Contracting-Anbieter (Wärme-Contracting) für Quartiere im Grenzbereich Netz/dezentral"
+    ],
+    "access_mode": "Scrape",
+    "access_detail": "s.o.",
+    "freshness": "monatlich",
+    "trigger_strength": 4,
+    "expansion_value": 4,
+    "competition": "Kein direkter Lead-Reseller dieses Triggers gefunden. Aktiv im Feld: KWW-Halle (Datenkompass, staatlich), KEA-BW, LANUV/opengeodata.NRW (Datenbereitsteller, nicht Lead-Verkäufer), Energieagenturen der Länder, INEV (Web-GIS-Tool für Kommunen). Wärmepumpen-Vergleichs-/Lead-Portale (z.B. Aroundhome, Thermondo) arbeiten noch nicht erkennbar gebietsscharf mit WPG-Eignungsgebieten -> Feld weitgehend frei.",
+    "best_urls": [
+      "https://www.opengeodata.nrw.de/produkte/umwelt_klima/energie/kwp/",
+      "https://www.waermeplanung-bw.de/",
+      "https://www.bbsr.bund.de/BBSR/DE/daten-karten/wohnen-immobilien/2025/kwp-status-quo-datensatz.html",
+      "https://www.kww-halle.de/werkzeuge/kww-datenkompass",
+      "https://govdata.de/suche?format=html&groups=ener&sort=relevance_desc&type=dataset",
+      "https://geoportal.remscheid.de/waermeplanung.php"
+    ],
+    "key_fields": [
+      "Eignungsgebiet / Wärmenetz-Ausbaugebiet (geplant) vs. dezentrale Versorgung (Polygon, meist Baublock/Quartier)",
+      "Prüfgebiet / unklarer Status",
+      "Wärmebedarfsdichte je Baublock",
+      "Potenzial oberflächennahe Geothermie / Solarthermie / Abwärme",
+      "Energieträger-/Sanierungs-/Baualtersinfos (je Baublock)",
+      "Betreiber des bestehenden Wärmenetzes (in 'Gebiete mit Wärmenetz')",
+      "Gemeinde / Status der Wärmeplan-Erstellung (Bundesebene)"
+    ],
+    "has_contact_or_address": "nein",
+    "legal_flag": "Geodaten meist Open-Data-lizenziert und ohne Personenbezug (Baublock-Ebene) -> Trigger ist DSGVO-unkritisch; Personenbezug entsteht erst in der separaten Anreicherungsstufe (Eigentümer/Telefon).",
+    "feasibility_notes": "Mechanik anders als MaStR: liefert KEINE fertigen Adress+Kontakt-Leads, sondern GEBIETS-Filter (welche Adresse fällt in welche Schublade). Wertschöpfung = Eignungsgebiet-Polygone (scrapen/WMS/WFS je Kommune) mit eigenem Adress-/Gebäudebestand (z.B. amtliches Hauskoordinaten/ALKIS, OSM) verschneiden, dann pro Adresse anreichern (Eigentümer/Telefon) und gebietsexklusiv verkaufen. Aufwand: hoch (föderale Fragmentierung, ~11.000 Kommunen, je eigenes Portal/Format, Rollout gestaffelt bis 2026/2028). Empfehlung: mit Großstädten (Deadline 30.06.2026) + NRW/BW (am weitesten) starten. Trigger ist eher 'Gebiets-Welle' als kontinuierliches Echtzeit-Signal -> einmalige Veröffentlichung je Kommune, danach statisch bis Fortschreibung.",
+    "tool_calls": [
+      {
+        "tool": "WebSearch",
+        "query": "kommunale Wärmeplanung Eignungsgebiete Wärmenetz Datensatz Download govdata",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "Wärmeplanung Geoportal Karte Fernwärme Gebiete dezentral Wärmepumpe Kommune offene Daten",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.opengeodata.nrw.de/produkte/umwelt_klima/energie/kwp/",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.waermeplanung-bw.de/",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.bbsr.bund.de/BBSR/DE/daten-karten/wohnen-immobilien/2025/kwp-status-quo-datensatz.html",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "\"Wärmeplanung\" Geodaten Eignungsgebiete WMS API Download Kommune 2025 2026 Versorgungsgebiet Fernwärme Adresse",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://geoportal.remscheid.de/waermeplanung.php",
+        "status": "ok"
+      }
+    ]
+  },
+  {
+    "source_name": "Solarkataster / Solarpotenzialkataster der Bundeslaender & Kommunen (LoD2-Dachflaechen-Geodaten; v.a. NRW Solarkataster, Energie-Atlas Bayern, Energieatlas-BW)",
+    "category": "D6 Anreicherung",
+    "unlocks": [
+      "Anreicherung bestehender MaStR-PV-Leads: 'Anlage X kWp vs. Dachpotenzial Y kWp' -> Aufdach-Erweiterungs-/Repowering-Argument (wertvollerer Lead fuer Batteriespeicher- & PV-Anbieter)",
+      "Trigger-Scoring: Verschattung/Neigung/Ausrichtung als Qualitaets-Filter, der schlechte Leads aussortiert -> hoehere Lead-Qualitaet, hoeherer Preis",
+      "Abgeleitetes Neukunden-Produkt: grosse Gewerbedaecher mit hohem kWp-Potenzial OHNE MaStR-Eintrag (Geodaten JOIN MaStR-Absenz) = reiner Neukunden-Trigger fuer PV-Installateure/Projektierer (gleiche Logik wie landacquisition.com, aber proaktiv aus Geodaten statt Inbound)",
+      "Freiflaechen-PV-Potenzialdaten (separat enthalten) -> moeglicher Trigger fuer Freiflaechen-Projektierer/Flaechensicherung"
+    ],
+    "access_mode": "offen-Download",
+    "access_detail": "NRW: voll offen unter Datenlizenz Deutschland Zero 2.0 ueber opengeodata.nrw.de / open.NRW; Download als ESRI Geodatabase (5 Regierungsbezirk-Pakete) + Shapefiles (400+ Gemeinde-Dateien, 2,2-160,7 MB, gesamt mehrere GB), Polygon-Geometrien pro homogener Dach-Teilflaeche; Metadaten/Attributbeschreibung als Excel im _meta.zip. Bayern: Energie-Atlas Bayern (LoD2-basiert) als Kartenviewer + WCS-Rasterdienste (INSPIRE), GIS-einbindbar. BW: Energieatlas-BW/LUBW v.a. Kartenviewer, Download-Format unklar. Kein zentraler Bundes-Datensatz -> pro Bundesland/Kommune flickenteppich; viele Kommunen ueber solare-stadt.de. ALKIS/LoD2-Gebaeudemodelle (BKG/Geobasis-NRW/LDBV/LGL) ebenfalls offen verfuegbar zum Join.",
+    "freshness": "statisch",
+    "key_fields": [
+      "installierbare Leistung (kWp) pro Dachflaeche",
+      "geeignete Flaechengroesse / nutzbare Modulflaeche (m2)",
+      "potenzieller Stromertrag (kWh/a)",
+      "Neigung & Ausrichtung (homogene Teilflaechen)",
+      "Eignung/Verschattung (DOM 0,5m)",
+      "Befliegungsjahr pro Dachflaeche",
+      "Polygon-Geometrie der Dachflaeche (Koordinaten)",
+      "(abgeleitet ueber ALKIS-Join) Gebaeudeumriss/Adresse/Flurstueck"
+    ],
+    "has_contact_or_address": "teilweise",
+    "trigger_strength": 2,
+    "expansion_value": 4,
+    "competition": "landacquisition.com bedient den 'ungenutzte Gewerbedach'-Markt, aber via INBOUND-Plattform + telefonischer Vorqualifizierung + Satellitenkartencheck, NICHT aus oeffentlichen Solarkataster-Geodaten -> geodaten-getriebene proaktive Generierung weitgehend frei. Anbieter wie leadscraper.de/leadgenerator-solar.de nutzen Solardaten v.a. fuer PLZ-Anreicherung/Postkarten-Marketing, nicht als exklusiven Gebiets-Lead. Solarkataster selbst sind Behoerden-Tools (LANUK NRW, LfU/LDBV Bayern, LUBW BW), keine kommerziellen Lead-Verkaeufer.",
+    "best_urls": [
+      "https://www.opengeodata.nrw.de/produkte/umwelt_klima/energie/solarkataster/photovoltaik/",
+      "https://open.nrw/dataset/6b1af6af-cd03-4206-a323-894eae1aaf08",
+      "https://www.energieatlas.bayern.de/neu/neue-karten-pv-potenzial-auf-dachflaechen-bayern",
+      "https://www.energieatlas-bw.de/sonne/dachflachen/solarpotenzial-auf-dachflachen",
+      "https://www.energieatlas.nrw.de/site/Hintergrundinfos_Solarkataster_solar"
+    ],
+    "legal_flag": "Geodaten i.d.R. DL-DE-Zero/INSPIRE = frei kommerziell nutzbar; sobald ueber Adress-/Eigentuemer-Join personenbezogen (Einzelgebaeude-Eigentuemer) angereichert wird, greift DSGVO -> 1-Zeilen-Flag, hier nicht vertieft.",
+    "feasibility_notes": "Kein fertiger Lead, sondern Veredelungs-Layer. Mechanik: (1) Solarkataster-Dachpolygon JOIN ALKIS/LoD2-Gebaeude (Hauskoordinate/Adresse) JOIN MaStR-PV (ueber Geokoordinate) -> ergibt 'Potenzial vs. Bestand'-Delta. (2) Fuer Neukunden-Trigger: grosse Gewerbedaecher mit hohem kWp-Potenzial OHNE MaStR-Treffer. Aufwand: GIS-Pipeline (PostGIS), pro Bundesland eigene Schemata (Heterogenitaet ist Hauptkosten). NRW am besten dokumentiert/komplett; Bayern raster/LoD2; BW eher Viewer. Adresse/Ansprechpartner muss aus separater Quelle (Handelsregister/Firmen-DB/Telefon) ergaenzt werden -> dort liegt der eigentliche Anreicherungs-Schritt. Bestes Sofort-Asset: NRW-Datensatz als Proof-of-Concept fuer 'Repowering/Aufdach-Erweiterung'-Argument bei bestehenden Batteriespeicher-Kaeufern.",
+    "tool_calls": [
+      {
+        "tool": "WebSearch",
+        "query": "Solarkataster Solarpotenzialkataster Bundesland Download WMS WFS Dachflaeche PV-Eignung",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "LANUV NRW Solarkataster Download Geodaten kWp Potenzial Dachflaeche API",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "LoD2 Gebaeudemodell Download ALKIS Geobasis NRW Bayern kostenlos opendata",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.opengeodata.nrw.de/produkte/umwelt_klima/energie/solarkataster/",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.energieatlas.nrw.de/site/Hintergrundinfos_Solarkataster_solar",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://open.nrw/dataset/6b1af6af-cd03-4206-a323-894eae1aaf08",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "Energieatlas Bayern Solarpotenzial Dachflaeche Download Geodaten kWp Adresse Stand",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "Solarpotenzial Dachflaechen Daten Leadgenerierung PV Installateur ungenutzte Gewerbedaecher Akquise Anbieter",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.opengeodata.nrw.de/produkte/umwelt_klima/energie/solarkataster/dach_photovoltaik/",
+        "status": "error"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.landacquisition.com/dachflaechen",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "opengeodata.nrw.de Solarkataster Potenzialdaten Dachflaechen Attribute Spalten GeoJSON GPKG Koordinaten Adresse",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.energieatlas-bw.de/sonne/dachflachen/solarpotenzial-auf-dachflachen",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.opengeodata.nrw.de/produkte/umwelt_klima/energie/solarkataster/photovoltaik/",
+        "status": "ok"
+      }
+    ]
+  },
+  {
+    "source_name": "Vergabe-/Ausschreibungsportale: EU TED + Datenservice Öffentlicher Einkauf (oeffentlichevergabe.de) + private Aggregatoren (ibau, greenprofi, Deutsches Ausschreibungsblatt, evergabe.de, DTAD, vergabe24)",
+    "category": "D3 Bau",
+    "unlocks": [
+      "PV-/Solartechnik-Installateure & EPC, die öffentliche/gewerbliche Grossaufträge (Dachanlagen, Freiflächen) wollen",
+      "Batteriespeicher-/Notstrom-Anbieter für kommunale/gewerbliche Speicher-Ausschreibungen (CPV 31682530 etc.)",
+      "Ladeinfrastruktur-Anbieter (Kommunen/Stadtwerke/Fuhrparks schreiben Ladepunkte aus)",
+      "Heizungsbau/Wärmepumpe/Heizungstausch-Anbieter für öffentliche Gebäude/Schulen",
+      "Wettbewerbs-/Partner-Intel aus Zuschlagsbekanntmachungen (wer gewann -> Akquise-Ziel oder Channel-Partner)",
+      "Elektroinstallation/TGA-Betriebe (CPV 45315300) als neuer Käufer-Typ"
+    ],
+    "access_mode": "offen-Download / API",
+    "access_detail": "DEUTSCHLAND (Datenservice Öffentlicher Einkauf / oeffentlichevergabe.de): freie Open-Data-Schnittstelle OHNE Registrierung, Formate eForms-XML / CSV / OCDS, dokumentiert via Swagger (oeffentlichevergabe.de/documentation/swagger-ui/opendata). Deckt seit Okt 2023 EU-weite (oberschwellige) UND zunehmend unterschwellige DE-Bekanntmachungen ab. EU-WEIT (TED): Search-API anonym & kostenlos (api.ted.europa.eu), zusätzlich SPARQL-Endpoint + Bulk-XML-Download (data.ted.europa.eu), Filter Land=DE + CPV. PRIVATE AGGREGATOREN bündeln/veredeln dieselben Daten kostenpflichtig (Deutsches Ausschreibungsblatt ~35 EUR/Monat; ibau, greenprofi, DTAD: Preis nur auf Anfrage/individuell; evergabe.de Basis-Monitoring kostenlos mit Registrierung). Rohdaten sind also gratis und für jeden gleich abrufbar.",
+    "freshness": "realtime",
+    "key_fields": [
+      "Auftraggeber (Name der Vergabestelle/Kommune/Stadtwerk/Schule)",
+      "Adresse des Auftraggebers",
+      "Ansprechpartner/Kontaktperson inkl. E-Mail & Telefon (eForms-Organisations-/Kontakt-BT)",
+      "CPV-Code (z.B. 09331200 Solarmodule, 31682530 Notstrom, 45315300 Elektroinstallation)",
+      "Leistungsbeschreibung/Gewerk + Ausführungsort",
+      "Verfahrensart (offen/VgV/VOB) + Angebotsfrist",
+      "geschätzter Auftragswert",
+      "Zuschlagsempfänger/Gewinner (Zuschlagsbekanntmachung, eForms BT-142 Winner)",
+      "Bekanntmachungstyp (Auftrags- vs. Zuschlagsbekanntmachung)"
+    ],
+    "has_contact_or_address": "ja",
+    "trigger_strength": 5,
+    "expansion_value": 3,
+    "competition": "STARK besetzt & teilweise kommerzialisiert. Etablierte Aggregatoren: ibau (seit 1957, 450k+ Bekanntmachungen/Jahr), greenprofi (25 Jahre, Bau-/Vergabe-Infodienst inkl. Submissionsergebnisse), Deutsches Ausschreibungsblatt (seit 1954, ~35 EUR/Monat), DTAD, evergabe.de (kostenloses Monitoring), vergabe24, subreport, deutsche-evergabe. Diese leben genau vom Weiterverkauf/Monitoring dieser Ausschreibungen an Anbieter. Rohdaten zudem als Open Data gratis -> jeder kann dasselbe ziehen; klassisches 'exklusiv pro Gebiet'-Modell trägt hier kaum.",
+    "best_urls": [
+      "https://oeffentlichevergabe.de/ui/de",
+      "https://oeffentlichevergabe.de/documentation/swagger-ui/opendata/index.html",
+      "https://www.bescha.bund.de/DE/ElektronischerEinkauf/Datenservice_Oeffentlicher_Einkauf/Bekanntmachungsservice/OpenData-Schnittstelle_im_Bekanntmachungsservice/OpenData-Schnittstelle_im_Bekanntmachungsservice_node.html",
+      "https://data.ted.europa.eu/",
+      "https://docs.ted.europa.eu/api/latest/index.html",
+      "https://www.ibau.de/",
+      "https://www.greenprofi.de/",
+      "https://www.deutsches-ausschreibungsblatt.de/"
+    ],
+    "legal_flag": "Rohdaten amtliche Open Data (freie Weiterverwendung lt. Open-Data-Richtlinie); Kontaktpersonen sind dienstliche Daten der Vergabestelle (geringes DSGVO-Risiko), aber Werbeansprache nach UWG ggf. einwilligungsbedürftig - 1-Zeilen-Flag, nicht vertieft.",
+    "feasibility_notes": "Technisch leicht: DE Open-Data-API (eForms/CSV/OCDS, no-auth) + TED Search-API/SPARQL parsen, nach CPV (09331200 Solar, 31682530 Notstrom/Speicher, 45315300 Elektro, Lade-/Heizungs-CPV) und Land=DE filtern -> tagesaktuell. Auftragsbekanntmachung = Beschaffungs-Trigger; Zuschlagsbekanntmachung = Gewinner/Wettbewerbs-Intel. ABER: (1) Daten sind öffentlich+gratis und werden von mehreren etablierten Diensten bereits verkauft -> Exklusivitäts-/Frische-USP des bestehenden Modells greift kaum; Differenzierung nur über bessere Filterung/Anreicherung/Zustellung. (2) Volumen für PV/Speicher/Lade/Heizung im öffentlichen Bereich ist begrenzt (z.B. nur ~71 Solartechnik-Ausschreibungen aktuell auf evergabe.de) -> Nische, kein Massensignal. (3) Kontaktperson ist die Vergabestelle, nicht ein 'warmer' Endkunde, der nachrüsten will -> anderer Verkaufsprozess (öffentliche Ausschreibung = Pflicht-Bieterverfahren statt Direktansprache). Empfehlung: als KOMPLEMENTÄRES Wettbewerbs-/Markt-Intel-Produkt und für Gewerke-Anbieter mit Public-Sales-Team interessant; NICHT als 1:1-Ersatz für das exklusive Frisch-Lead-Modell. Mittlere Priorität.",
+    "tool_calls": [
+      {
+        "tool": "WebSearch",
+        "query": "TED ted.europa.eu API Daten Download Ausschreibungen CPV Solarmodule Deutschland",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "bund.de Bekanntmachungsservice Vergabe Ausschreibungen API öffentliche Aufträge Daten",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://oeffentlichevergabe.de/ui/de",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://docs.ted.europa.eu/api/latest/index.html",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "Datenservice Öffentlicher Einkauf oeffentlichevergabe.de eForms Download API Open Data Schnittstelle XML",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "Ausschreibungsdienst Leadgenerierung PV Photovoltaik Anbieter öffentliche Aufträge Monitoring kostenpflichtig",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.bescha.bund.de/.../OpenData-Schnittstelle_im_Bekanntmachungsservice_node.html",
+        "status": "error"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.evergabe.de/ausschreibungen-solartechnik",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://oeffentlichevergabe.de/ui/de/Open-Data-Richtlinie",
+        "status": "ok"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "ibau greenprofi deutsches-ausschreibungsblatt Ausschreibungen Monitoring Anbieter Preis Abo Vertrieb",
+        "status": "ok"
+      },
+      {
+        "tool": "WebFetch",
+        "query": "https://www.oeffentlichevergabe.de/documentation/swagger-ui/opendata/index.html",
+        "status": "error"
+      },
+      {
+        "tool": "WebSearch",
+        "query": "eForms BT Bekanntmachung Kontaktperson Telefon E-Mail Auftraggeber Felder TED Zuschlag Gewinner",
+        "status": "ok"
+      }
+    ]
+  }
+]
